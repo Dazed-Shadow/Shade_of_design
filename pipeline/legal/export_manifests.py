@@ -48,6 +48,39 @@ Phase 5 additions (DD-037 Phase 5, cadence + vault-native variant):
     back to the filename) rather than aborting the sync over a note nobody
     is publishing.
 
+Phase 2 additions (DD-041 Phase 2 -- provenance strand + portal console):
+  - `_SR-INDEX.md` becomes the SR PORTAL CONSOLE. Concept 1 (Tactical
+    Console) locked as the template, four Peer B amendments folded in: (1)
+    no inline HTML/style -- the two-column orientation layout is two
+    consecutive callouts plus a `sod-portal-grid` CSS rule (DD-039's
+    `sod-records.css`), never a wrapping `<div>` (Obsidian doesn't render
+    callouts inside raw HTML blocks); (2) SESSION WAYPOINTS reads a tiny
+    JR-owned `_SR-WAYPOINT.md` if present (hand-edited `focus`/`pending`
+    frontmatter and/or a bullet list -- the ONE hand-edited surface in this
+    flow) and always appends mechanical Recent Anchors (the 3
+    most-recently-modified corpus docs); (3) all counters (cases by
+    visibility, field clerks, warchest, WARNs) are exporter-computed static
+    text -- no dataviewjs anywhere in the index, which also retires the old
+    dataviewjs PDF-storage table; (4) the ledger glyph set locks in:
+    visibility (🔓/🔒), origin (🌐 fetch-legal / 📥 self-split), and a 📄
+    `[[pdf_path|pdf]]` wikilink when `pdf_path` exists.
+  - **Provenance is cases-only.** `source_url`, `pdf_path`, `origin` are
+    mandatory provenance fields on case frontmatter (DD-041); field clerks
+    are internal synthesis work product with no source document of their
+    own, so the Field Clerk Working Drafts section keeps its plain
+    pre-Phase-2 line shape and never WARNs.
+  - **Doctrine by reporting, never hiding (DD-041 pre-decision 3):** a case
+    missing any of the three mandatory provenance fields still renders in
+    the Substantive Case Manifests ledger, prefixed ⚠️, and is named again
+    in a "Provenance WARNS" footer section with its missing field list.
+    Nothing is excluded from the ledger over this -- only the site-export
+    visibility gate (Standing Rule #6) excludes a doc from anything.
+  - **Privacy wall as a test (DD-041 pre-decision 6):** `_assert_privacy_wall`
+    scans the three serialized site-manifest JSON payloads for the literal
+    keys `"pdf_path"` / `"origin"` and raises `ManifestValidationError`,
+    aborting the whole export, if either vault-only field leaked onto a
+    public surface. `source_url` passthrough is unaffected and unchanged.
+
 CRITICAL RULE (DD-037 Standing Rule #6 -- visibility boundary, privacy):
   Only files with `visibility: Public` in frontmatter are emitted. A missing
   or absent visibility field means Private -- excluded, fail-safe, and this
@@ -87,6 +120,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -105,6 +139,7 @@ _FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n?", re.DOTALL)
 _H1_RE = re.compile(r"^#[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 _H2_RE = re.compile(r"^##[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 _WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]*)?\]\]")
+_HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 
 
 class ManifestValidationError(Exception):
@@ -248,6 +283,60 @@ def _export_warchest(field_clerks_dir: Path) -> list[dict]:
     ]
 
 
+_ORIGIN_GLYPHS = {"fetch-legal": "\U0001F310", "self-split": "\U0001F4E5"}  # 🌐 / 📥
+
+_WAYPOINT_FILENAME = "_SR-WAYPOINT.md"
+_WAYPOINT_STARTER = """---
+focus:
+pending:
+---
+
+<!--
+JR-owned hand-edited waypoint file -- the ONE hand-edited surface in the SR
+Portal Console flow (DD-041 Phase 2). sync_sr.py reads this file and
+renders its content into the SESSION WAYPOINTS callout of _SR-INDEX.md;
+the index itself stays compiled and is never hand-edited.
+
+Two ways to record where you left off (use either, or both):
+
+1. Frontmatter fields:
+   focus: [[cases/24-1990|Jacobson v. United States]] -- reviewing local archive changes
+   pending: [[field-clerks/25-332|Field Clerk Draft -- Trump v. Slaughter]]
+
+2. A bullet-list body (rendered verbatim into the callout):
+   - **Active Focus:** [[cases/24-1990|Jacobson v. United States]]
+   - **Pending Draft:** [[field-clerks/25-332|Trump v. Slaughter]]
+
+Leave both empty (as now) and the console falls back to Recent Anchors
+only -- the 3 most-recently-modified corpus docs, computed automatically
+on every sync. This file is never overwritten by sync_sr.py once it
+exists; only created fresh if missing.
+-->
+"""
+
+
+def _provenance(fm: dict) -> dict:
+    """Checks a case's frontmatter against DD-041's three mandatory
+    provenance fields. Doctrine by reporting: a missing field never hides
+    the doc from the ledger -- it's just named here so the index can WARN
+    on it and the Provenance WARNS footer can list it. An `origin` value
+    outside the two recognized lanes is treated as missing, same fail-safe
+    posture as the visibility field elsewhere in this module.
+    """
+    missing: list[str] = []
+    if not fm.get("source_url"):
+        missing.append("source_url")
+    pdf_path = fm.get("pdf_path") or None
+    if not pdf_path:
+        missing.append("pdf_path")
+    origin = fm.get("origin")
+    if origin not in _ORIGIN_GLYPHS:
+        if "origin" not in missing:
+            missing.append("origin")
+        origin = None
+    return {"missing": missing, "pdf_path": pdf_path, "origin": origin}
+
+
 def _index_entry(path: Path, folder_prefix: str) -> dict:
     """Best-effort scan for the vault-native index -- lists EVERY corpus doc
     regardless of visibility, so it deliberately does NOT reuse _iter_public
@@ -262,6 +351,10 @@ def _index_entry(path: Path, folder_prefix: str) -> dict:
     filename (21-1729.md exists in both cases/ and field-clerks/ today), and
     a bare [[21-1729]] wikilink is ambiguous in Obsidian across two files
     with the same basename. The folder prefix disambiguates.
+
+    Cases additionally carry DD-041 provenance data (`missing`, `pdf_path`,
+    `origin`); field clerks don't -- provenance is a cases-only concept
+    (Phase 2 scope, see module docstring).
     """
     text = path.read_text(encoding="utf-8")
     try:
@@ -279,12 +372,15 @@ def _index_entry(path: Path, folder_prefix: str) -> dict:
 
     visibility = "Public" if fm.get("visibility") == "Public" else "Private"
 
-    return {
+    entry = {
         "link_target": f"{folder_prefix}/{path.stem}",
         "docket": docket,
         "title": title,
         "visibility": visibility,
     }
+    if folder_prefix == "cases":
+        entry.update(_provenance(fm))
+    return entry
 
 
 def _index_group(source_dir: Path, folder_prefix: str) -> list[dict]:
@@ -294,6 +390,9 @@ def _index_group(source_dir: Path, folder_prefix: str) -> list[dict]:
 
 
 def _index_lines(entries: list[dict]) -> list[str]:
+    """Plain pre-Phase-2 line shape -- used for Field Clerk Working Drafts,
+    which carry no provenance data (see module docstring, Phase 2 additions).
+    """
     if not entries:
         return ["*(none yet)*"]
     return [
@@ -302,44 +401,266 @@ def _index_lines(entries: list[dict]) -> list[str]:
     ]
 
 
-def _render_sr_index(cases: list[dict], field_clerks: list[dict]) -> str:
+def _case_ledger_lines(entries: list[dict]) -> list[str]:
+    """DD-041 Phase 2 ledger line: visibility glyph + bold marker + wikilink
+    + docket + origin glyph (only if `origin` is set) + pdf wikilink (only
+    if `pdf_path` is set), prefixed ⚠️ when any mandatory field is missing.
+    """
+    if not entries:
+        return ["*(none yet)*"]
+    lines = []
+    for e in entries:
+        vis_glyph = "\U0001F513" if e["visibility"] == "Public" else "\U0001F512"  # 🔓 / 🔒
+        warn = "⚠️ " if e["missing"] else ""
+        line = f"- {warn}{vis_glyph} **{e['visibility']}** [[{e['link_target']}|{e['title']}]] `{e['docket']}`"
+        if e["origin"]:
+            line += f" {_ORIGIN_GLYPHS[e['origin']]} `{e['origin']}`"
+        if e["pdf_path"]:
+            line += f" \U0001F4C4 [[{e['pdf_path']}|pdf]]"
+        lines.append(line)
+    return lines
+
+
+def _provenance_warns_lines(entries: list[dict]) -> list[str]:
+    warns = [e for e in entries if e["missing"]]
+    if not warns:
+        return ["*(none -- every case carries all three provenance fields)*"]
+    return [
+        f"- [[{e['link_target']}|{e['title']}]] `{e['docket']}` -- missing: {', '.join(e['missing'])}"
+        for e in warns
+    ]
+
+
+def _ledger_counts(cases_entries: list[dict], field_clerks_entries: list[dict], warchest_len: int) -> dict:
+    """Every count the console prints, computed once at generation time --
+    exporter-computed static text, never dataviewjs (DD-041 pre-decision 5).
+    """
+    public = sum(1 for e in cases_entries if e["visibility"] == "Public")
+    return {
+        "cases_total": len(cases_entries),
+        "cases_public": public,
+        "cases_private": len(cases_entries) - public,
+        "field_clerks": len(field_clerks_entries),
+        "warchest": warchest_len,
+        "warns": sum(1 for e in cases_entries if e["missing"]),
+    }
+
+
+def _read_waypoint_entries(corpus_dir: Path) -> list[str]:
+    """Reads the JR-owned hand-edited _SR-WAYPOINT.md (DD-041 pre-decision
+    4/amendment 2) -- frontmatter `focus`/`pending` fields and/or a
+    bullet-list body -- and returns rendered bullet strings. Absent, empty,
+    or malformed file -> no entries; Recent Anchors always renders below
+    regardless, per the data contract.
+
+    HTML comments are stripped from the body before the bullet scan -- the
+    starter file's own usage instructions are written as an HTML comment
+    containing example bullet lines, which would otherwise be parsed back
+    out as real waypoint entries on the very next sync.
+    """
+    path = corpus_dir / _WAYPOINT_FILENAME
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8")
+    try:
+        fm, body = _parse_frontmatter(text, path)
+    except ManifestValidationError:
+        fm, body = {}, text
+    body = _HTML_COMMENT_RE.sub("", body)
+
+    entries: list[str] = []
+    focus = fm.get("focus")
+    if focus:
+        entries.append(f"**Active Focus:** {focus}")
+    pending = fm.get("pending")
+    if pending:
+        entries.append(f"**Pending:** {pending}")
+
+    for line in body.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("- "):
+            entries.append(stripped[2:].strip())
+
+    return entries
+
+
+def _corpus_docs(corpus_dir: Path) -> list[Path]:
+    docs: list[Path] = []
+    for folder in ("cases", "field-clerks"):
+        d = corpus_dir / folder
+        if d.is_dir():
+            docs.extend(d.glob("*.md"))
+    return docs
+
+
+def _latest_corpus_activity(corpus_dir: Path) -> str:
+    """Timestamp for the console's orientation callout, sourced from the
+    corpus's own most-recent mtime rather than wall-clock now(). A
+    wall-clock timestamp would make _SR-INDEX.md re-render with different
+    bytes on every run regardless of whether the corpus moved, breaking the
+    idempotency law (DD-037 Standing Law #8: unchanged corpus -> changed=no,
+    byte-identical) -- this run's own dev-loop testing caught that the hard
+    way (same-corpus back-to-back runs falsely reported changed=yes).
+    """
+    docs = _corpus_docs(corpus_dir)
+    if not docs:
+        return "unknown"
+    latest = max(p.stat().st_mtime for p in docs)
+    return datetime.fromtimestamp(latest, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def _recent_anchors(corpus_dir: Path, n: int = 3) -> list[str]:
+    """Mechanical fallback (and permanent supplement) for SESSION WAYPOINTS:
+    the n most-recently-modified corpus docs across cases/ and
+    field-clerks/, newest first.
+    """
+    candidates = sorted(_corpus_docs(corpus_dir), key=lambda p: p.stat().st_mtime, reverse=True)
+
+    lines = []
+    for path in candidates[:n]:
+        folder_prefix = path.parent.name
+        text = path.read_text(encoding="utf-8")
+        try:
+            fm, body = _parse_frontmatter(text, path)
+        except ManifestValidationError:
+            fm, body = {}, text
+        try:
+            title = _extract_title(body, path)
+        except ManifestValidationError:
+            title = path.stem
+        modified = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
+        lines.append(f"Recent anchor: [[{folder_prefix}/{path.stem}|{title}]] (modified {modified})")
+    return lines
+
+
+def _render_sr_index(
+    cases_entries: list[dict],
+    field_clerks_entries: list[dict],
+    counts: dict,
+    waypoint_lines: list[str],
+    recent_anchor_lines: list[str],
+    sync_ts: str,
+) -> str:
+    """SR PORTAL CONSOLE -- DD-041 Phase 2, Concept 1 (Tactical Console)
+    template + the four Peer B amendments (see module docstring). Plain
+    markdown callouts + wikilinks ONLY -- no inline HTML/style, no
+    dataview/dataviewjs, per standing law and the amendment set.
+    """
     lines = [
         "---",
         "cssclasses:",
         "  - sod-room",
         "  - sod-records",
-        "title: SR Index",
+        "  - sod-portal-grid",
+        "title: SR Portal Index",
         "---",
         "",
         "> Auto-generated by `pipeline/legal/sync_sr.py` on every sync run --"
         " do not hand-edit, edits are overwritten on the next sync. Lists"
         " every corpus doc, Private and Public; the marker on each line"
         " mirrors that doc's own `visibility` frontmatter field (missing or"
-        " absent means Private, fail-safe, same rule the site export uses).",
+        " absent means Private, fail-safe, same rule the site export uses)."
+        " Cases missing a mandatory provenance field (`source_url` /"
+        " `pdf_path` / `origin`) render prefixed ⚠️ and are listed"
+        " in Provenance WARNS below -- doctrine by reporting, never by"
+        " hiding.",
         "",
-        "# SR Index",
+        "# ─── SR PORTAL CONSOLE ───",
         "",
-        "## Cases",
+        "> [!abstract] SYSTEM ORIENTATION",
+        "> **Corpus State:** Vault-Verified Archive (Private Vault Active)",
+        f"> **Last Corpus Activity:** `{sync_ts}` (most recently modified corpus doc)",
+        f"> **Ledger:** {counts['cases_total']} cases"
+        f" ({counts['cases_public']} Public / {counts['cases_private']} Private)"
+        f" -- {counts['field_clerks']} field clerks"
+        f" -- {counts['warchest']} war-chest specimens"
+        f" -- {counts['warns']} provenance WARNs",
+        "> *Any local modifications to this landing configuration will be"
+        " programmatically overwritten on next repository sync.*",
         "",
+        "> [!milestone] \U0001F3AF SESSION WAYPOINTS (Where You Left Off)",
     ]
-    lines.extend(_index_lines(cases))
+    waypoint_body = waypoint_lines + recent_anchor_lines
+    if not waypoint_body:
+        waypoint_body = ["*(no waypoints yet)*"]
+    lines.extend(f"> - {entry}" for entry in waypoint_body)
+    lines.extend([
+        "",
+        "> [!settings] \U0001F511 VAULT PASSAGEWAYS (Surfaces)",
+        "> - \U0001F310 **Live Reading Room:**"
+        " [shadeofdesign.net/sr-playspace/](https://shadeofdesign.net/sr-playspace/)",
+        "> - \U0001F5C3️ **The War Chest:** `ResearchForced/LegalOpinions/PDFS/`",
+        "> - ✍️ **Field Clerk Station:** `research/data/legal/field-clerks/`",
+        "",
+        "---",
+        "",
+        "## ⚖️ THE LEGAL LEDGER",
+        "",
+        "### \U0001F4C2 Substantive Case Manifests",
+        "",
+    ])
+    lines.extend(_case_ledger_lines(cases_entries))
     lines.append("")
-    lines.append("## Field Clerks")
+    lines.append("### \U0001F58B️ Field Clerk Working Drafts")
     lines.append("")
-    lines.extend(_index_lines(field_clerks))
+    lines.extend(_index_lines(field_clerks_entries))
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## ⚠️ Provenance WARNS")
+    lines.append("")
+    lines.append("*Cases missing a mandatory provenance field -- this gap list is Phase 3's backfill input.*")
+    lines.append("")
+    lines.extend(_provenance_warns_lines(cases_entries))
     lines.append("")
     return "\n".join(lines)
 
 
-def _write_sr_index(corpus_dir: Path) -> int:
-    """Writes _SR-INDEX.md to the corpus root. Returns entry count. Plain
-    markdown links ONLY -- no dataview/dataviewjs on nav, per standing law.
+def _ensure_waypoint_starter(corpus_dir: Path) -> None:
+    """Creates the JR-owned _SR-WAYPOINT.md starter if absent. This is the
+    ONE hand-edited surface in the SR Portal Console flow (DD-041 Phase 2
+    amendment 2) -- the index itself stays compiled and is never
+    hand-edited. Never touches an existing file.
+    """
+    path = corpus_dir / _WAYPOINT_FILENAME
+    if not path.exists():
+        path.write_text(_WAYPOINT_STARTER, encoding="utf-8")
+
+
+def _write_sr_index(corpus_dir: Path, warchest_len: int) -> tuple[int, int]:
+    """Writes _SR-INDEX.md to the corpus root. Returns (entry_count, warns).
+    Plain markdown links ONLY -- no dataview/dataviewjs on nav, per standing
+    law.
     """
     index_cases = _index_group(corpus_dir / "cases", "cases")
     index_field_clerks = _index_group(corpus_dir / "field-clerks", "field-clerks")
-    sr_index_md = _render_sr_index(index_cases, index_field_clerks)
+    counts = _ledger_counts(index_cases, index_field_clerks, warchest_len)
+    waypoint_lines = _read_waypoint_entries(corpus_dir)
+    recent_anchor_lines = _recent_anchors(corpus_dir)
+    sync_ts = _latest_corpus_activity(corpus_dir)
+    sr_index_md = _render_sr_index(
+        index_cases, index_field_clerks, counts, waypoint_lines, recent_anchor_lines, sync_ts,
+    )
     (corpus_dir / _SR_INDEX_FILENAME).write_text(sr_index_md, encoding="utf-8")
-    return len(index_cases) + len(index_field_clerks)
+    _ensure_waypoint_starter(corpus_dir)
+    return len(index_cases) + len(index_field_clerks), counts["warns"]
+
+
+def _assert_privacy_wall(cases_json: str, fc_json: str, warchest_json: str) -> None:
+    """DD-041 privacy wall (pre-decision 6): `pdf_path` and `origin` are
+    vault-side-only fields (local filesystem layout + intake lane) and must
+    never reach a site manifest. Cheap permanent regression guard, same
+    spirit as sync_sr.py's idempotency check -- a violation aborts the
+    whole export with a clear error rather than shipping a leak.
+    """
+    payloads = {"cases.json": cases_json, "field-clerks.json": fc_json, "warchest.json": warchest_json}
+    for manifest_name, payload in payloads.items():
+        for field in ("pdf_path", "origin"):
+            if f'"{field}"' in payload:
+                raise ManifestValidationError(
+                    f"PRIVACY WALL VIOLATION: {manifest_name} contains vault-only field"
+                    f" '{field}' -- aborting export (DD-041 pre-decision 6)"
+                )
 
 
 def run_export(corpus_dir: Path, out_dir: Path) -> dict:
@@ -351,6 +672,8 @@ def run_export(corpus_dir: Path, out_dir: Path) -> dict:
     cases_json = json.dumps({"$schema_version": "1.0.0", "cases": cases}, indent=2, ensure_ascii=True)
     fc_json = json.dumps({"$schema_version": "1.0.0", "field_clerks": field_clerks}, indent=2, ensure_ascii=True)
     warchest_json = json.dumps({"$schema_version": "1.0.0", "warchest": warchest}, indent=2, ensure_ascii=True)
+
+    _assert_privacy_wall(cases_json, fc_json, warchest_json)
 
     (out_dir / "cases.json").write_text(cases_json + "\n", encoding="utf-8")
     (out_dir / "field-clerks.json").write_text(fc_json + "\n", encoding="utf-8")
@@ -372,13 +695,14 @@ def run_export(corpus_dir: Path, out_dir: Path) -> dict:
 
     # Vault-native index: corpus root, never the site data dir, never a
     # site manifest (DD-037 Phase 5).
-    index_entries = _write_sr_index(corpus_dir)
+    index_entries, index_warns = _write_sr_index(corpus_dir, len(warchest))
 
     return {
         "cases": len(cases),
         "field_clerks": len(field_clerks),
         "warchest": len(warchest),
         "index_entries": index_entries,
+        "warns": index_warns,
     }
 
 
@@ -416,6 +740,7 @@ def main() -> None:
     print(f"[OK] warchest.json: {counts['warchest']} specimens", file=sys.stderr)
     print(f"[OK] written to {out_dir}", file=sys.stderr)
     print(f"[OK] {_SR_INDEX_FILENAME}: {counts['index_entries']} entries (vault-native, {corpus_dir})", file=sys.stderr)
+    print(f"[OK] provenance WARNs: {counts['warns']} case(s) missing a mandatory field", file=sys.stderr)
 
 
 if __name__ == "__main__":

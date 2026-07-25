@@ -2,6 +2,8 @@
 
 One section per agent. Each contract has: **inputs · outputs · owned scripts · escalates when**.
 
+> **Location note (JRD-012 fix-batch 2026-07-19):** the C-Transit / C-Phile machinery described below is the *contract*, not the code's home. The real fetcher lives in the HZ repo — `GIT PROJS/HZ/scripts/transit_fetch_feeds.py` + `research/feeds.toml` — not in this repo. `pipeline/news/shade_of_news.py` (DD-042) invokes it as a subprocess, which makes the HZ repo a runtime dependency of the news chain: if HZ's fetcher or feed registry moves or breaks, the news chain breaks with it. Contracts below are unchanged; this is a location note only.
+
 ---
 
 ## C-Transit — intake
@@ -209,3 +211,8 @@ One section per agent. Each contract has: **inputs · outputs · owned scripts �
 - **All tokens in `.env`** at the project root, never committed.
 - **One source of truth for the NAICS list** — read from HZ config, do not duplicate.
 - **Log to `hz/*/research/data/_logs/<agent>_<date>.jsonl`** for every run; review weekly.
+
+
+---
+
+> **Dispatch Decree (2026-07-19, vault canonical: `C Roles/Pyramid.md`):** kickoff packets carrying no blocking JR decision auto-dispatch to C-Build with context + deliverables; every forge returns an Ack; Fable/Tier-1 desk verifies before acceptance; **JR remains the sole committer** (no-auto-git law untouched).

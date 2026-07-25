@@ -78,6 +78,33 @@ Then check `pipeline/legal/sync_sr.log` for a new line and confirm
 `git status` in `Terminal/Central Hub/` shows no staged or committed
 changes -- the run only touches the working tree.
 
+## Counting semantics (DD-041 Phase 2)
+
+The log line (and the SR Portal Console's own Ledger line) prints several
+counts that are easy to conflate:
+
+- **`cases=`** counts only Public, site-exported cases -- the same
+  visibility-boundary-filtered set `cases.json` carries (Standing Rule #6).
+  This is the number that moves when JR flips a case's `visibility`
+  frontmatter field, or when a wholly new case file lands with
+  `visibility: Public` already set.
+- **`index_entries=`** counts ALL corpus docs, Private and Public alike --
+  cases + field clerks (12 + 5 = 17 as of this writing). This number moves
+  only when a doc is added to or removed from `cases/` or `field-clerks/`.
+  It does **not** move when an existing doc's `visibility` field changes.
+- **`warns=`** counts cases missing one or more of the three DD-041
+  mandatory provenance fields (`source_url`, `pdf_path`, `origin`) --
+  cases-only, Private and Public alike (provenance doctrine isn't gated by
+  the site-export boundary). See `export_manifests.py`'s Phase 2 docstring
+  section for the full contract.
+
+**A frozen `index_entries=` while `cases=` moves is a visibility flip, not
+new content.** If a sync's log line shows `index_entries` unchanged from
+the prior run but `cases` up or down by one, read that as "a doc's
+`visibility` frontmatter changed," not "a corpus doc appeared or
+vanished" -- the two counters are answering different questions
+(what's public-facing vs. what exists at all) and are expected to diverge.
+
 ## Notes
 
 - The `python.exe` path above is this machine's real interpreter path
