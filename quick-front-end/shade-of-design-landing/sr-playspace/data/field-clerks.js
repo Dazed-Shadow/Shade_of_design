@@ -259,6 +259,10 @@ window.SOD_MANIFEST_FIELD_CLERKS = {
       "visibility": "Public",
       "source_url": null,
       "cross_refs": [
+        "_Lobby",
+        "_Dashboard",
+        "_Almanac",
+        "_Long Ledger",
         "24-1990",
         "24-2242",
         "25-332"

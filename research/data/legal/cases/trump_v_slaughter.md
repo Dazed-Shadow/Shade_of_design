@@ -3,26 +3,49 @@ cssclasses:
   - sod-room
   - sod-records
 docket_number: 25-332
-document_id: null
+document_id:
 filing_date: 2025/09
 decision_date: 2026/06/29
 scope: Federal
 court: Supreme Court of the United States
 plaintiff: Donald J. Trump, President of the United States, et al. (Petitioners)
 defendant: Rebecca Kelly Slaughter
-case_header: "On Writ of Certiorari Before Judgment to the United States Court of Appeals for the D.C. Circuit"
+case_header: On Writ of Certiorari Before Judgment to the United States Court of Appeals for the D.C. Circuit
 judge_main: Roberts, C.J.
-judge_concurring: [Gorsuch, J.]
-judge_dissenting: [Sotomayor, J. (joined by Kagan, J. and Jackson, J.)]
-panel: [Roberts, Thomas (all but Part III-B), Alito, Gorsuch, Kavanaugh, Barrett (majority); Sotomayor, Kagan, Jackson (dissenting)]
+judge_concurring:
+  - Gorsuch
+  - J.
+judge_dissenting:
+  - Sotomayor
+  - J. (joined by Kagan
+  - J. and Jackson
+  - J.)
+panel:
+  - Roberts
+  - Thomas (all but Part III-B)
+  - Alito
+  - Gorsuch
+  - Kavanaugh
+  - Barrett (majority); Sotomayor
+  - Kagan
+  - Jackson (dissenting)
 disposition: REVERSED AND REMANDED
-area_of_law: [Executive Removal, Separation of Powers, Article II, Humphrey's Executor (Overruled), FTC, Unitary Executive, Stare Decisis, Independent Agencies]
+area_of_law:
+  - Executive Removal
+  - Separation of Powers
+  - Article II
+  - Humphrey's Executor (Overruled)
+  - FTC
+  - Unitary Executive
+  - Stare Decisis
+  - Independent Agencies
 grouping: LRD-004
 source_url: https://www.supremecourt.gov/opinions/25pdf/25-332_gfbh.pdf
-authorities_url: null
+authorities_url:
 pdf_path: ResearchForced/LegalOpinions/PDFS/Self Split/SCOTUS/trump_v._slaughter.pdf
 document_type: OPINION (Companion to Trump v. Cook)
 visibility: Public
+origin: self-split
 ---
 
 # Trump v. Slaughter, No. 25-332 (U.S. June 29, 2026)

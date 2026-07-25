@@ -19,3 +19,5 @@ Opus plans/reviews → Sonnet implements → **the Obsidian vault (Chief of Staf
 - `MR_C_INDEX.md` — portfolio context + related projects
 - `pipeline/PIPELINE.md` — pipeline architecture (authoritative) · `pipeline/AGENTS.md` — per-agent contracts · `pipeline/DECISIONS.md` — decision log
 - Shipping site: `quick-front-end/shade-of-design-landing/` (the true working tree). The `shade-of-design-site/` + `-normalized/` folders are frozen port-bundle artifacts — do not touch.
+
+- **Dispatch Decree (2026-07-19):** no-blocking-decision packets auto-dispatch to C-Build; forge Acks; Fable verifies before acceptance; JR is the sole committer. Canonical: vault `C Roles/Pyramid.md`.

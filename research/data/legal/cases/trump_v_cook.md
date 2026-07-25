@@ -3,26 +3,54 @@ cssclasses:
   - sod-room
   - sod-records
 docket_number: 25A312
-document_id: null
+document_id:
 filing_date: 2025/08/28
 decision_date: 2026/06/29
 scope: Federal
 court: Supreme Court of the United States
 plaintiff: Donald J. Trump, President of the United States (Applicant)
 defendant: Lisa D. Cook, Member of the Board of Governors of the Federal Reserve System, et al.
-case_header: "On Application for Stay from the United States Court of Appeals for the D.C. Circuit"
+case_header: On Application for Stay from the United States Court of Appeals for the D.C. Circuit
 judge_main: Roberts, C.J.
-judge_concurring: [Kavanaugh, J., Jackson, J.]
-judge_dissenting: [Thomas, J., Alito, J. (joined by Gorsuch, J.), Barrett, J.]
-panel: [Roberts, Sotomayor, Kagan, Kavanaugh, Jackson (majority); Thomas, Alito, Gorsuch, Barrett (dissenting)]
+judge_concurring:
+  - Kavanaugh
+  - J.
+  - Jackson
+  - J.
+judge_dissenting:
+  - Thomas
+  - J.
+  - Alito
+  - J. (joined by Gorsuch
+  - J.)
+  - Barrett
+  - J.
+panel:
+  - Roberts
+  - Sotomayor
+  - Kagan
+  - Kavanaugh
+  - Jackson (majority); Thomas
+  - Alito
+  - Gorsuch
+  - Barrett (dissenting)
 disposition: APPLICATION FOR STAY DENIED
-area_of_law: [Executive Removal, Separation of Powers, Federal Reserve, For-Cause Removal, Procedural Due Process, Equitable Remedies, Central Bank Independence, Article II]
+area_of_law:
+  - Executive Removal
+  - Separation of Powers
+  - Federal Reserve
+  - For-Cause Removal
+  - Procedural Due Process
+  - Equitable Remedies
+  - Central Bank Independence
+  - Article II
 grouping: LRD-004
 source_url: https://www.supremecourt.gov/opinions/25pdf/25a312_new_a4v0.pdf
-authorities_url: null
+authorities_url:
 pdf_path: ResearchForced/LegalOpinions/PDFS/Self Split/SCOTUS/trump_v._cook.pdf
 document_type: OPINION (Companion to Trump v. Slaughter)
 visibility: Public
+origin: self-split
 ---
 
 # Trump v. Cook, No. 25A312 (U.S. June 29, 2026)

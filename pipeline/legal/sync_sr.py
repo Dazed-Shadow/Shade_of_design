@@ -85,6 +85,7 @@ def main() -> None:
         f"[SYNC SR] {ts} OK "
         f"cases={counts['cases']} field_clerks={counts['field_clerks']} "
         f"warchest={counts['warchest']} index_entries={counts['index_entries']} "
+        f"warns={counts['warns']} "
         f"changed={'yes' if changed else 'no'}"
     )
     print(line)
