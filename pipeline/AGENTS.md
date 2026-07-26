@@ -216,3 +216,5 @@ One section per agent. Each contract has: **inputs · outputs · owned scripts �
 ---
 
 > **Dispatch Decree (2026-07-19, vault canonical: `C Roles/Pyramid.md`):** kickoff packets carrying no blocking JR decision auto-dispatch to C-Build with context + deliverables; every forge returns an Ack; Fable/Tier-1 desk verifies before acceptance; **JR remains the sole committer** (no-auto-git law untouched).
+>
+> **THE ROTATION (2026-07-24, vault canonical: `C Roles/THE_ROTATION.md`):** the Decree is one clause of a larger portfolio-wide standard — **packet → forge → Ack → verify → PR → merge** plus nine practices (the Ack's four fields, out-of-scope as required packet content, trust boundaries stated with the grant, recent-completions brief, read-the-output verification, flag-don't-guess). Applies to every Claude instance on every project by JR's direction. Read it before cutting a packet.

@@ -12,14 +12,14 @@ title: SR Portal Index
 
 > [!abstract] SYSTEM ORIENTATION
 > **Corpus State:** Vault-Verified Archive (Private Vault Active)
-> **Last Corpus Activity:** `2026-07-19 19:42 UTC` (most recently modified corpus doc)
-> **Ledger:** 17 cases (15 Public / 2 Private) -- 5 field clerks -- 20 war-chest specimens -- 2 provenance WARNs
+> **Last Corpus Activity:** `2026-07-25 01:54 UTC` (most recently modified corpus doc)
+> **Ledger:** 17 cases (15 Public / 2 Private) -- 5 field clerks -- 20 war-chest specimens -- 0 provenance WARNs
 > *Any local modifications to this landing configuration will be programmatically overwritten on next repository sync.*
 
 > [!milestone] 🎯 SESSION WAYPOINTS (Where You Left Off)
-> - Recent anchor: [[cases/trump_v_cook|Trump v. Cook, No. 25A312 (U.S. June 29, 2026)]] (modified 2026-07-19)
-> - Recent anchor: [[cases/26-1575|Megan Jackler, Brandon Jaroch v. Department of Justice, Director of OPM, No. 26-1575 (Fed. Cir. June 17, 2026) — Per Curiam Order]] (modified 2026-07-19)
-> - Recent anchor: [[cases/25-1807|Insulet Corp. v. EOFlow, Co. Ltd., No. 25-1807 (Fed. Cir. May 28, 2026)]] (modified 2026-07-19)
+> - Recent anchor: [[field-clerks/25A312|Field Clerk Draft — 25A312 (Trump v. Cook)]] (modified 2026-07-25)
+> - Recent anchor: [[cases/trump_v_slaughter|Trump v. Slaughter, No. 25-332 (U.S. June 29, 2026)]] (modified 2026-07-25)
+> - Recent anchor: [[cases/trump_v_cook|Trump v. Cook, No. 25A312 (U.S. June 29, 2026)]] (modified 2026-07-25)
 
 > [!settings] 🔑 VAULT PASSAGEWAYS (Surfaces)
 > - 🌐 **Live Reading Room:** [shadeofdesign.net/sr-playspace/](https://shadeofdesign.net/sr-playspace/)
@@ -38,7 +38,7 @@ title: SR Portal Index
 - 🔓 **Public** [[cases/24-1600|Carolyn W. Hafeman v. Google LLC, Microsoft Corporation, Nos. 24-1600 through 24-1605 (Fed. Cir. June 5, 2026)]] `24-1600` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-1600.OPINION.6-5-2026_2705463.pdf|pdf]]
 - 🔓 **Public** [[cases/24-1990|Jacobson v. United States, No. 24-1990 (Fed. Cir. June 18, 2026)]] `24-1990` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-1990.OPINION.6-18-2026_2711693.pdf|pdf]]
 - 🔒 **Private** [[cases/24-1996|4DD Holdings, LLC v. United States, No. 24-1996 (Fed. Cir. July 16, 2026)]] `24-1996` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-1996.OPINION.7-16-2026_2723556.pdf|pdf]]
-- ⚠️ 🔓 **Public** [[cases/24-2088|Ironburg Inventions Ltd. v. Valve Corporation, No. 24-2088 (Fed. Cir. June 18, 2026)]] `24-2088` 📄 [[ResearchForced/LegalOpinions/PDFS/24-2088.OPINION.6-18-2026_2711717.pdf|pdf]]
+- 🔓 **Public** [[cases/24-2088|Ironburg Inventions Ltd. v. Valve Corporation, No. 24-2088 (Fed. Cir. June 18, 2026)]] `24-2088` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-2088.OPINION.6-18-2026_2711717.pdf|pdf]]
 - 🔓 **Public** [[cases/24-2242|Ereğli Demir ve Çelik Fabrikaları T.A.Ş. v. United States Int'l Trade Commission, Nos. 24-2242, 24-2243, 24-2249 (Fed. Cir. June 1, 2026)]] `24-2242` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-2242.OPINION.6-1-2026_2702056.pdf|pdf]]
 - 🔓 **Public** [[cases/24-2316|International Rights Advocates v. Mullin, No. 24-2316 (Fed. Cir. June 5, 2026)]] `24-2316` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-2316.OPINION.6-5-2026_2705445.pdf|pdf]]
 - 🔓 **Public** [[cases/24-2369|Barbara Lee Chafin v. Office of Personnel Management, No. 24-2369 (Fed. Cir. May 27, 2026)]] `24-2369` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/24-2369.OPINION.5-27-2026_2699946.pdf|pdf]]
@@ -46,7 +46,7 @@ title: SR Portal Index
 - 🔓 **Public** [[cases/25-1254|Ridge Corp. v. Kirk NationaLease Co., No. 25-1254 (Fed. Cir. July 13, 2026)]] `25-1254` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/25-1254.OPINION.7-13-2026_2721823.pdf|pdf]]
 - 🔓 **Public** [[cases/25-1807|Insulet Corp. v. EOFlow, Co. Ltd., No. 25-1807 (Fed. Cir. May 28, 2026)]] `25-1807` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/25-1807.OPINION.5-28-2026_2700697.pdf|pdf]]
 - 🔓 **Public** [[cases/25-7008|Akhmetshin v. Browder, No. 25-7008 (D.C. Cir. July 17, 2026)]] `25-7008` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/25-7008-2183743.pdf|pdf]]
-- ⚠️ 🔓 **Public** [[cases/26-1575|Megan Jackler, Brandon Jaroch v. Department of Justice, Director of OPM, No. 26-1575 (Fed. Cir. June 17, 2026) — Per Curiam Order]] `26-1575` 📄 [[ResearchForced/LegalOpinions/PDFS/26-1575.ORDER.6-17-2026_2710901.pdf|pdf]]
+- 🔓 **Public** [[cases/26-1575|Megan Jackler, Brandon Jaroch v. Department of Justice, Director of OPM, No. 26-1575 (Fed. Cir. June 17, 2026) — Per Curiam Order]] `26-1575` 🌐 `fetch-legal` 📄 [[ResearchForced/LegalOpinions/PDFS/26-1575.ORDER.6-17-2026_2710901.pdf|pdf]]
 - 🔓 **Public** [[cases/trump_v_cook|Trump v. Cook, No. 25A312 (U.S. June 29, 2026)]] `25A312` 📥 `self-split` 📄 [[ResearchForced/LegalOpinions/PDFS/Self Split/SCOTUS/trump_v._cook.pdf|pdf]]
 - 🔓 **Public** [[cases/trump_v_slaughter|Trump v. Slaughter, No. 25-332 (U.S. June 29, 2026)]] `25-332` 📥 `self-split` 📄 [[ResearchForced/LegalOpinions/PDFS/Self Split/SCOTUS/trump_v._slaughter.pdf|pdf]]
 
@@ -64,5 +64,4 @@ title: SR Portal Index
 
 *Cases missing a mandatory provenance field -- this gap list is Phase 3's backfill input.*
 
-- [[cases/24-2088|Ironburg Inventions Ltd. v. Valve Corporation, No. 24-2088 (Fed. Cir. June 18, 2026)]] `24-2088` -- missing: origin
-- [[cases/26-1575|Megan Jackler, Brandon Jaroch v. Department of Justice, Director of OPM, No. 26-1575 (Fed. Cir. June 17, 2026) — Per Curiam Order]] `26-1575` -- missing: origin
+*(none -- every case carries all three provenance fields)*
