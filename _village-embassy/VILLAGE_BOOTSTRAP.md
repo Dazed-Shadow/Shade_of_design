@@ -28,6 +28,8 @@ The org runs as a pyramid: JR at top → Mr. C / Ms. G as Tier-1 peers → C-Bui
 | Term | What it means |
 |---|---|
 | **DD** (Design Direction / Design Document) | A unit of planned work. Lives as a card at `References/Designs/DD-NNN <Title>.md`. Has status, owner, acceptance criteria. Think "ticket with reasoning." |
+| **The Rotation** | How all work moves here: **packet → forge → Ack → verify → PR → merge.** Portfolio-wide standard, canonical at vault `C Roles/THE_ROTATION.md`. If you are forging a packet, you owe an **Ack** in that same packet — deviations *with reasons*, friction, state handed forward, flags. Deviating is fine and often right; deviating silently is not. |
+| **Cycle vs Phase** | A **cycle** is the formal numbered container holding DDs — JR opens and closes it. A **phase** is a stage inside one project or DD. They are not synonyms: finishing your Phase 7 does not close Cycle 7. Report phases; the vault owns cycles. |
 | **JR_DD** | JR's raw offline idea, captured in a "Dream Catcher" file before it's shaped into a DD. `JR_DDNNN`. |
 | **LIFT** | The act of promoting a JR_DD into a formal DD. |
 | **DD-α / DD-β / DD-γ** | Greek-lettered DDs = a *proposed* split not yet numbered. When one idea splits into several DDs, we sketch them as α/β/γ until they LIFT to real DD-NNN ids. |

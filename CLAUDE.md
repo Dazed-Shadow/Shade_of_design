@@ -21,3 +21,4 @@ Opus plans/reviews → Sonnet implements → **the Obsidian vault (Chief of Staf
 - Shipping site: `quick-front-end/shade-of-design-landing/` (the true working tree). The `shade-of-design-site/` + `-normalized/` folders are frozen port-bundle artifacts — do not touch.
 
 - **Dispatch Decree (2026-07-19):** no-blocking-decision packets auto-dispatch to C-Build; forge Acks; Fable verifies before acceptance; JR is the sole committer. Canonical: vault `C Roles/Pyramid.md`.
+- **THE ROTATION (2026-07-24, portfolio-wide):** packet → forge → Ack → verify → PR → merge, + nine practices. Applies to every Claude instance on every project. Canonical: vault `C Roles/THE_ROTATION.md`. Read before cutting a packet.

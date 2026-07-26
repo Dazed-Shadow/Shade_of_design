@@ -17,6 +17,75 @@ what's brittle, and what the human is actually trying to do next.
 
 ---
 
+## 2026-07-25 · CATCH-UP — six weeks of vault-side work that landed in this repo
+
+> ⚠️ **This is a reconstruction, not a live handoff.** It covers 2026-06-13 → 2026-07-25, a gap where real work landed in this repo and no entry was written. Reconstructed from DD cards, `pipeline/DECISIONS.md`, and git history. Treat the *narrative* as reliable and the *per-session detail* as thinner than a real-time entry would be — that thinness is the cost of the gap and the reason it should not recur.
+
+**Instance:** Mr.C (Claude Opus, vault-rooted Claude Code) writing on behalf of several sessions — Fable (coverage 07-16→19), C-Build ×3 forges, Mr.C
+**Operator:** JR
+**Branch:** `claude/dark-pivot` → merged to `main`
+**Final commit on main:** `0b29b3b` (merge) — publish commit `2fe76fc`; pushed to origin 07-24
+**Deploy target:** Netlify (auto-deploys on `main` push)
+
+### Why this gap happened — the useful part of this entry
+
+DD-033 registered the CH `handoff` skill's prompt as **ambient harness noise to ignore without narrating**. That rule is still correct for the *nudge*. But we generalised it from the nudge to the **artifact** and simply stopped writing the log. Six weeks and four DDs later, a file whose entire job is to brief the next instance was briefing it on a world that no longer existed.
+
+**Correction, now doctrine:** *the ignore covers the prompt, never the artifact.* If a session does material work in this repo, the log gets an entry before the session ends — whether or not anything prompted it. Recorded in the vault at `_BOOTSTRAPS.md` (§A, two-session-log convention) and found by the JRD-012 audit → [[DD-038]].
+
+### What the human was trying to do
+
+Two things, in sequence. First, ship the legal-research corpus a real home — a browsable play space fed by a manifest seam, then a provenance discipline so the corpus could not quietly lie about where its documents came from. Second, make the vault itself honest: a full freshness audit whose deliverable was a *repeatable instrument*, not a one-time sweep.
+
+### What shipped
+
+1. **DD-037 — SR legal play-space + vault→manifest export seam** (07-14, JR-verified) — commits `65cd504`, `392b7a3`, `b99b1e5`, `037fbc4`, `f330ca1`; PRs #8–#11.
+   - Five phases: manifest seam + reading room · regal register (token-only diff) · the play space (shelf, war-chest drawer, gallery, Horizon, tile 06) · cadence + vault-native variant.
+   - **Standing rule that governs this repo:** no site surface reads vault paths directly. The exporter compiles vault markdown → validated JSON manifests; every surface renders **manifests only**.
+   - **Visibility boundary (Standing Rule #6):** `visibility: Private | Public` on case/FC/digest files, defaulting Private. The exporter emits to the public manifest **only** on explicit `Public`. Missing field = Private, fail-safe.
+   - SYNC SR standing chain live — 08:15 daily.
+2. **DD-039 — Vault Palace room-distinct visual system** (07-12, JR-verified) — vault-side CSS, but the register it defines is what the play-space surfaces inherit.
+3. **DD-042 — Shade of News standing chain** (07-18, JR-verified) — `pipeline/news/`.
+   - Fetches via HZ's C-Transit machinery (subprocess), synthesises per-headline prose through headless `claude -p` on subscription, **deterministic fallback on any synthesis failure**, writes one file per day to the vault's `Diary Reports/`.
+   - **Budget-exception doctrine born here:** named ceiling + deterministic fallback, subscription-first. 9K digest in / 2500 out. Phase 2b registered (direct sources, 12K/4K, weekly cadence, `fallback_reason`).
+   - Both legs proven live before ship. 08:30 daily task installed. **Ran unattended 07-17 → 07-25.**
+4. **DD-041 — corpus provenance strand** (P1+P2 built and merged; P3 at 2 of 12 remaining).
+   - **P2 (C-Build):** SR Portal Console in `_SR-INDEX.md` — Ms.G's Concept 1 plus four desk amendments, exporter-computed counters, WARN-never-hide doctrine, privacy wall proven by a forced-failure demo. New `_SR-WAYPOINT.md` is the **one hand-edited surface**; everything else is generated.
+   - **P1:** provenance contract enforced in vault Skills 4/6/7 — mandatory verified `source_url` / `pdf_path` / `origin`, **refuse-to-finish** if any is missing or placeholder. The type specimen it exists to prevent: a `<placeholder>` source_url on 21-1729 that sat stale for months.
+   - **P3:** JR's origin backfill took provenance WARNs from **12 → 2**.
+5. **JRD-012 fix-batch → [[DD-038]]** — doc-truth fixes across `pipeline/AGENTS.md`, `pipeline/DECISIONS.md`, READMEs, and the vault's method-and-mailbox convention.
+6. **Corpus growth under the new contract** — 16 PDFs fetched; five briefs authored with full provenance (24-1458, 24-1996, 25-1254, 23-5103, 25-7008). 26-5253 **skipped** by the Skill-4 ORDER rule, which fired on its own author and was obeyed. Index 17 → 22 entries. Plus two Deep Research pieces under `research/data/MS C - Deep Research/`.
+
+### Files touched (this repo)
+
+- `pipeline/news/` — **new**: `shade_of_news.py`, `shade_of_news_task.md` (log is gitignored)
+- `pipeline/legal/export_manifests.py`, `sync_sr.py`, `sync_sr_task.md` — exporter + cadence
+- `pipeline/AGENTS.md`, `pipeline/DECISIONS.md` — D-037→D-041; Decree + ROTATION pointers
+- `research/data/legal/_SR-INDEX.md` — the SR Portal Console
+- `research/data/legal/_SR-WAYPOINT.md` — **new**, the one hand-edited surface
+- `research/data/legal/cases/*.md` — 5 new, 12 updated with provenance
+- `quick-front-end/shade-of-design-landing/sr-playspace/data/*.{js,json}` — regenerated manifests
+- `CLAUDE.md`, `_commits.md`, `_decisions.md`, `.gitignore`
+
+### Repo hygiene done in the publish commit
+
+- Untracked `pipeline/legal/__pycache__/legal_fetch.cpython-312.pyc` — covered by `__pycache__/` but committed before that rule existed.
+- Added `pipeline/news/shade_of_news.log` to `.gitignore`, matching the `sync_sr.log` precedent: **logs are local working artifacts, not publish artifacts.**
+
+### What's brittle
+
+- **`shade_of_news.py` depends on the HZ repo's fetcher** (`scripts/transit_fetch_feeds.py`) via subprocess. If HZ moves or its fetcher changes shape, the chain falls to deterministic fallback and keeps running — check `mode=fallback` streaks in the log. A streak usually means CLI auth, not a code fault.
+- **`shade-of-design-site/` and `-normalized/` are FROZEN port-bundle artifacts — do not touch.** The true working tree is `quick-front-end/shade-of-design-landing/`. This trips up every new instance.
+- The exporter is the single code path for both the scheduled export and the on-demand `SYNC SR` trigger. **Do not add a second path.**
+
+### Open follow-ups
+
+- **DD-041 P3:** 2 provenance WARNs remain (`24-2088`, `26-1575`, both odd-shaped). JR's hands.
+- **DD-042 Phase 2b:** direct sources, 12K/4K budgets, weekly cadence, `fallback_reason` logging. Now folded into **DD-024** (external content API pool), the vault's **Cycle 8 keystone**.
+- **JR is the sole committer** for this repo — the no-auto-git law is unchanged. The 07-24 commit and push were on JR's explicit authorisation.
+
+---
+
 ## 2026-06-13 · Unite Passion v2 — bugs, league boards, comment wall, coming-soon wrap
 
 **Instance:** Claude Code on the web (cloud container) · Sonnet 4.6, with Opus 4.7 cap at end
