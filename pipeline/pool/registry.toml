@@ -1,0 +1,554 @@
+# DD-024 Class A (FEED) source registry.
+#
+# The registry is the ONLY place a source is named. Add a source here,
+# never in code -- that is the whole point of a pool.
+#
+# `group` is the fetch unit. Every source in a group shares that group's
+# `user_agent`, `max_items` cap, and `cadence`:
+#   - user_agent: one shared UA string per group (Reddit needs a
+#     descriptive UA and rate-limits hard -- set once per Reddit group,
+#     not repeated per subreddit).
+#   - max_items: per-group item cap on the pool -> digest boundary.
+#     Bounds the digest by construction regardless of source count.
+#   - cadence ("daily" | "weekly"): a default (no-flag) run fetches every
+#     "daily" group plus exactly ONE "weekly" group, chosen by ISO-week
+#     rotation (see pool_sources.py::_due_group_ids). Reddit is pulse,
+#     not headlines -- weekly with rotation, never daily-all. `--group`,
+#     `--source`, and `--all` all bypass this gating (verification aids).
+#
+# Phase 1 registered five sources under one misnamed group ("tech-news"
+# held CourtListener and Federal Register, neither of which is tech
+# news -- Mr.C's own packet wording, corrected here in Phase 2). Phase 2
+# splits that group properly and adds JR's 2026-07-30 editorial roster
+# (8 sources, verified endpoints -- used verbatim) and Reddit roster (28
+# subreddits per the DD card's table; the card's summary line says
+# "30 subreddits" but the table itself sums to 28 -- the table is
+# authoritative per the Phase-2 kickoff).
+#
+# Every source below was live-fetched and verified before being
+# registered (1b VERIFICATION) -- see verified_on. A source with no
+# verified_on has NOT been confirmed reachable this session; see the
+# Phase-2 Ack for which ones and why (Reddit's anonymous rate limit made
+# a full 28-source pre-registration verification pass wasteful -- the
+# URL pattern was confirmed against a representative source per group,
+# and the live full run is the actual verification event for the rest).
+
+# ---------------------------------------------------------------------
+# Government
+# ---------------------------------------------------------------------
+
+[[group]]
+id = "government"
+cadence = "daily"
+max_items = 5
+user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+
+[[source]]
+id = "federal-register"
+class = "feed"
+group = "government"
+name = "Federal Register"
+kind = "api"
+endpoint = "https://www.federalregister.gov/api/v1/documents.json"
+auth = "none"
+enabled = true
+verified_on = "2026-07-31"
+
+# ---------------------------------------------------------------------
+# Legal
+# ---------------------------------------------------------------------
+
+[[group]]
+id = "legal"
+cadence = "daily"
+max_items = 5
+user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+
+[[source]]
+id = "courtlistener"
+class = "feed"
+group = "legal"
+name = "CourtListener"
+kind = "api"
+endpoint = "https://www.courtlistener.com/api/rest/v4/search/"
+auth = "courtlistener-token"
+enabled = true
+verified_on = "2026-07-31"
+
+[[source]]
+id = "scotusblog"
+class = "feed"
+group = "legal"
+name = "SCOTUSblog"
+kind = "rss"
+endpoint = "https://www.scotusblog.com/feed/"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "aba-journal"
+class = "feed"
+group = "legal"
+name = "ABA Journal (Daily News)"
+kind = "rss"
+endpoint = "https://feeds.feedburner.com/abajournal/dailynews"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "volokh"
+class = "feed"
+group = "legal"
+name = "The Volokh Conspiracy"
+kind = "rss"
+endpoint = "http://feeds.feedburner.com/volokh/mainfeed"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+# ---------------------------------------------------------------------
+# Tech / AI (Ms.G's editorial pick -- AI/startup-leaning, distinct from
+# general tech below)
+# ---------------------------------------------------------------------
+
+[[group]]
+id = "tech-ai"
+cadence = "daily"
+max_items = 5
+user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+
+[[source]]
+id = "hacker-news"
+class = "feed"
+group = "tech-ai"
+name = "Hacker News"
+kind = "rss"
+endpoint = "https://news.ycombinator.com/rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "techcrunch"
+class = "feed"
+group = "tech-ai"
+name = "TechCrunch"
+kind = "rss"
+endpoint = "https://techcrunch.com/feed/"
+auth = "none"
+enabled = true
+verified_on = "2026-07-31"
+
+# ---------------------------------------------------------------------
+# Tech / general (Phase 1's original two RSS sources -- general tech
+# and gadget coverage, not AI-specific; this is the group Phase 1 called
+# "tech-news," now split and correctly named)
+# ---------------------------------------------------------------------
+
+[[group]]
+id = "tech-general"
+cadence = "daily"
+max_items = 5
+user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+
+[[source]]
+id = "ars-technica"
+class = "feed"
+group = "tech-general"
+name = "Ars Technica"
+kind = "rss"
+endpoint = "https://feeds.arstechnica.com/arstechnica/index"
+auth = "none"
+enabled = true
+verified_on = "2026-07-31"
+
+[[source]]
+id = "the-verge"
+class = "feed"
+group = "tech-general"
+name = "The Verge"
+kind = "rss"
+endpoint = "https://www.theverge.com/rss/index.xml"
+auth = "none"
+enabled = true
+verified_on = "2026-07-31"
+
+# ---------------------------------------------------------------------
+# Philosophy / Psychology
+# ---------------------------------------------------------------------
+
+[[group]]
+id = "philosophy"
+cadence = "daily"
+max_items = 5
+user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+
+[[source]]
+id = "sep"
+class = "feed"
+group = "philosophy"
+name = "Stanford Encyclopedia of Philosophy"
+kind = "rss"
+endpoint = "https://plato.stanford.edu/rss/sep.xml"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "aeon"
+class = "feed"
+group = "philosophy"
+name = "Aeon"
+kind = "rss"
+endpoint = "https://aeon.co/feed.rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "daily-nous"
+class = "feed"
+group = "philosophy"
+name = "Daily Nous"
+kind = "rss"
+endpoint = "https://dailynous.com/feed/"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+# ---------------------------------------------------------------------
+# Reddit -- 28 subreddits, 7 groups, weekly cadence with rotation.
+# Feed pattern: https://www.reddit.com/r/<sub>/.rss (Atom, confirmed
+# live). One shared descriptive User-Agent across all Reddit groups --
+# Reddit throttles default/anonymous UAs hard regardless of the string
+# used, per this session's live testing (see the Phase-2 Ack).
+# ---------------------------------------------------------------------
+
+[[group]]
+id = "reddit-ai"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-claudeai"
+class = "feed"
+group = "reddit-ai"
+name = "r/ClaudeAI"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/ClaudeAI/.rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "reddit-r-vibecoding"
+class = "feed"
+group = "reddit-ai"
+name = "r/vibecoding"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/vibecoding/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-anthropic"
+class = "feed"
+group = "reddit-ai"
+name = "r/Anthropic"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/Anthropic/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-notebooklm"
+class = "feed"
+group = "reddit-ai"
+name = "r/notebooklm"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/notebooklm/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-openai"
+class = "feed"
+group = "reddit-ai"
+name = "r/OpenAI"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/OpenAI/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-geminiai"
+class = "feed"
+group = "reddit-ai"
+name = "r/GeminiAI"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/GeminiAI/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-opensourceai"
+class = "feed"
+group = "reddit-ai"
+name = "r/OpenSourceAI"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/OpenSourceAI/.rss"
+auth = "none"
+enabled = true
+
+[[group]]
+id = "reddit-law"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-scotus"
+class = "feed"
+group = "reddit-law"
+name = "r/scotus"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/scotus/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-legal"
+class = "feed"
+group = "reddit-law"
+name = "r/legal"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/legal/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-law"
+class = "feed"
+group = "reddit-law"
+name = "r/law"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/law/.rss"
+auth = "none"
+enabled = true
+
+[[group]]
+id = "reddit-philosophy"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-philosophy"
+class = "feed"
+group = "reddit-philosophy"
+name = "r/philosophy"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/philosophy/.rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "reddit-r-research"
+class = "feed"
+group = "reddit-philosophy"
+name = "r/research"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/research/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-psychology"
+class = "feed"
+group = "reddit-philosophy"
+name = "r/psychology"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/psychology/.rss"
+auth = "none"
+enabled = true
+
+[[group]]
+id = "reddit-education"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-lifelonglearning"
+class = "feed"
+group = "reddit-education"
+name = "r/lifelonglearning"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/lifelonglearning/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-habits"
+class = "feed"
+group = "reddit-education"
+name = "r/Habits"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/Habits/.rss"
+auth = "none"
+enabled = true
+
+[[group]]
+id = "reddit-headlines"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-science"
+class = "feed"
+group = "reddit-headlines"
+name = "r/science"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/science/.rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "reddit-r-technology"
+class = "feed"
+group = "reddit-headlines"
+name = "r/technology"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/technology/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-entertainment"
+class = "feed"
+group = "reddit-headlines"
+name = "r/entertainment"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/entertainment/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-politics"
+class = "feed"
+group = "reddit-headlines"
+name = "r/politics"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/politics/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-news"
+class = "feed"
+group = "reddit-headlines"
+name = "r/news"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/news/.rss"
+auth = "none"
+enabled = true
+
+[[group]]
+id = "reddit-gaming"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-ps5"
+class = "feed"
+group = "reddit-gaming"
+name = "r/PS5"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/PS5/.rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "reddit-r-gamedeals"
+class = "feed"
+group = "reddit-gaming"
+name = "r/GameDeals"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/GameDeals/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-roguelites"
+class = "feed"
+group = "reddit-gaming"
+name = "r/roguelites"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/roguelites/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-xbox"
+class = "feed"
+group = "reddit-gaming"
+name = "r/xbox"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/xbox/.rss"
+auth = "none"
+enabled = true
+
+[[group]]
+id = "reddit-misc"
+cadence = "weekly"
+max_items = 5
+user_agent = "CentralHub-Pool-Reddit/1.0 (educational research aggregator; the.riveraj@gmail.com)"
+
+[[source]]
+id = "reddit-r-askreddit"
+class = "feed"
+group = "reddit-misc"
+name = "r/AskReddit"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/AskReddit/.rss"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "reddit-r-obsidianmd"
+class = "feed"
+group = "reddit-misc"
+name = "r/ObsidianMD"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/ObsidianMD/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-unpopularopinion"
+class = "feed"
+group = "reddit-misc"
+name = "r/unpopularopinion"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/unpopularopinion/.rss"
+auth = "none"
+enabled = true
+
+[[source]]
+id = "reddit-r-gunpla"
+class = "feed"
+group = "reddit-misc"
+name = "r/Gunpla"
+kind = "rss"
+endpoint = "https://www.reddit.com/r/Gunpla/.rss"
+auth = "none"
+enabled = true

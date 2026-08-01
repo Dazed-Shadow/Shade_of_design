@@ -11,5 +11,7 @@ shade-of-design-site-normalized/
 
 # Python bytecode + local sync log (DD-037 Phase 5 -- the log is a local working artifact, not a publish artifact)
 __pycache__/
+.pytest_cache/
 pipeline/legal/sync_sr.log
 pipeline/news/shade_of_news.log
+pipeline/pool/pool.log

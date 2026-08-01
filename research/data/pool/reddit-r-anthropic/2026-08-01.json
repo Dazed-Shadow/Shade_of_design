@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-anthropic",
+  "fetched_utc": "2026-08-01T13:17:54Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "Introducing Claude Fable 5",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1u1b1yj/introducing_claude_fable_5/",
+      "published": "2026-06-09T17:04:04+00:00",
+      "summary": "Introducing Claude Fable 5: a Mythos-class model that we&#39;ve made safe for general use. Its capabilities exceed those of any model we&#39;ve ever made generally available. Fable 5 is state of the art on nearly all tested benchmarks, with exceptional performance in software engineering, knowledge work, scientific research, and vision. It can run for days, and the longer the task, the larger its lead over our other models. Fable 5 launches today alongside Claude Mythos 5. The two share the same"
+    },
+    {
+      "title": "DeepSeek V4 Flash API is 18x cheaper on input, 28x cheaper on output, and matches Opus 4.8. Time for Claude to atleast reduce sonnet pricing",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1vcbac2/deepseek_v4_flash_api_is_18x_cheaper_on_input_28x/",
+      "published": "2026-08-01T02:50:11+00:00",
+      "summary": "&#32; submitted by &#32; /u/hibzy7 [link] &#32; [comments]"
+    },
+    {
+      "title": "Newly released Deepseek V4 Flash Official scores close to Claude Opus 4.8. Price: 0.18$ / 1mil OUTPUT tokens",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1vc9zj1/newly_released_deepseek_v4_flash_official_scores/",
+      "published": "2026-08-01T01:47:53+00:00",
+      "summary": "&#32; submitted by &#32; /u/Icy-Investment407 [link] &#32; [comments]"
+    },
+    {
+      "title": "New disease has been discovered",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1vc8u4n/new_disease_has_been_discovered/",
+      "published": "2026-08-01T00:54:45+00:00",
+      "summary": "https://preview.redd.it/yz4q20seungh1.png?width=749&amp;format=png&amp;auto=webp&amp;s=e93445561be8a15906e22572b802ef9edf58fc24 Its called Claude rate limit anxiety (yes to correct this, Token Anxiety like chat sugguested). Mine was run of tokens 3 days again, and I found myself checking this limit all the time, dreaming it can be magically reset but it did not came true... this was 1 hr 15 min before the reset I had been sitting in front my laptop waiting and waiting.. &#32; submitted by &#32; "
+    },
+    {
+      "title": "Thank You, for subscribing to Pro! You are now banned for no apparent reason.",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1vc392v/thank_you_for_subscribing_to_pro_you_are_now/",
+      "published": "2026-07-31T21:03:08+00:00",
+      "summary": "Ten hours from purchasing a Pro subscription, with only thirty minutes of actual use, Anthropic banned my account without explanation. The summary from my conversations.json file, explaining exactly what I was doing. json The person is building Linux for the PineTab-V (a RISC-V tablet based on the StarFive JH7110 SoC) using Buildroot, and has an external Buildroot tree located at `folder/Linux_PineTab-V/buildroot`. The conversation began with a U-Boot build failure... If it sounds like Linux dev"
+    }
+  ]
+}
