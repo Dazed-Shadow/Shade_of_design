@@ -1,0 +1,140 @@
+{
+  "aba-journal": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "aeon": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "ars-technica": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "courtlistener": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "daily-nous": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "federal-register": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "hacker-news": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "reddit-r-anthropic": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:17:54Z"
+  },
+  "reddit-r-askreddit": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-claudeai": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:17:54Z"
+  },
+  "reddit-r-entertainment": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-gamedeals": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-geminiai": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-gunpla": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-habits": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-law": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:17:54Z"
+  },
+  "reddit-r-legal": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-lifelonglearning": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-news": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-notebooklm": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-obsidianmd": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-openai": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-opensourceai": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-philosophy": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-politics": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-ps5": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-psychology": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-research": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-roguelites": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:17:54Z"
+  },
+  "reddit-r-science": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "reddit-r-scotus": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-technology": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "reddit-r-unpopularopinion": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-vibecoding": {
+    "last_reason": "http_error:429"
+  },
+  "reddit-r-xbox": {
+    "last_reason": "http_error:429"
+  },
+  "scotusblog": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "sep": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "techcrunch": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "the-verge": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  },
+  "volokh": {
+    "last_reason": null,
+    "last_success_utc": "2026-08-01T13:22:52Z"
+  }
+}

@@ -14,7 +14,7 @@ CRITICAL RULE (JR direction 2026-06-23):
 CLI:
   python pipeline/legal/legal_fetch_queries.py [--queries-file PATH]
       [--log-file PATH] [--pdf-dir PATH] [--summary-dir PATH]
-      [--rate-seconds F] [--dry-run] [--no-email]
+      [--rate-seconds F] [--dry-run] [--no-email] [--limit N]
 """
 
 from __future__ import annotations
@@ -612,6 +612,7 @@ def run_fetch_queries(
     rate_seconds: float,
     dry_run: bool,
     no_email: bool,
+    limit: int | None = None,
 ) -> None:
     run_ts = datetime.now()
     today_iso = date.today().isoformat()
@@ -632,8 +633,12 @@ def run_fetch_queries(
     new_cases: list[dict] = []
     query_summaries: list[str] = []
 
+    limit_hit = False
+
     with httpx.Client(timeout=60.0) as client:
         for q in queries:
+            if limit_hit:
+                break
             qid = q.get("id") or ""
             court = q.get("court") or ""
             desc = q.get("description") or qid
@@ -673,6 +678,11 @@ def run_fetch_queries(
             log_rows: list[dict] = []
 
             for result in results:
+                if limit is not None and len(new_cases) >= limit:
+                    limit_hit = True
+                    print(f"[LIMIT] --limit {limit} reached -- stopping fetch early.", file=sys.stderr)
+                    break
+
                 # SEARCH API: case identity = cluster_id (stable per opinion-cluster).
                 # Top-level "id" doesn't exist in SEARCH; was present in OPINIONS API.
                 op_id = str(result.get("cluster_id") or "")
@@ -830,6 +840,12 @@ def main() -> None:
         action="store_true",
         help="Skip SMTP email step (summary file is still written)",
     )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Cap total new downloads across the whole run (stops early once reached)",
+    )
     args = parser.parse_args()
 
     # Resolve paths
@@ -846,6 +862,7 @@ def main() -> None:
     print(f"[CONFIG] rate_seconds  = {args.rate_seconds}", file=sys.stderr)
     print(f"[CONFIG] dry_run       = {args.dry_run}", file=sys.stderr)
     print(f"[CONFIG] no_email      = {args.no_email}", file=sys.stderr)
+    print(f"[CONFIG] limit         = {args.limit}", file=sys.stderr)
     print(f"[CONFIG] pdf_backend   = {_PDF_BACKEND or 'NONE (install pdfplumber or pypdf)'}", file=sys.stderr)
 
     # Load TOML (whole-run failure if absent or broken)
@@ -882,6 +899,7 @@ def main() -> None:
         rate_seconds=args.rate_seconds,
         dry_run=args.dry_run,
         no_email=args.no_email,
+        limit=args.limit,
     )
 
 

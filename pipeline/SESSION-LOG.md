@@ -17,6 +17,99 @@ what's brittle, and what the human is actually trying to do next.
 
 ---
 
+## 2026-08-01 · DD-024 Phase 2 — Class A at scale (JR's rosters + real groups + the live predictability proof)
+
+**Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-024-CBuild-phase2.md`
+**Operator:** JR
+**Branch:** `main` (no commit made this session — THE ROTATION: forge returns uncommitted, JR is sole committer)
+**Final commit on main:** unchanged from session start; this session's files are untracked/uncommitted
+**Deploy target:** n/a (pipeline plumbing)
+
+### What the human was trying to do
+
+Phase 1 built the skeleton on five sources; Phase 2 is "the phase that pays for it" — prove the config-only registry shape holds at real scale (JR's 8 editorial feeds + the 28-subreddit roster) with almost no code change, plus prove the missing-source test against live infrastructure instead of a fixture.
+
+### What shipped
+
+1. **Registry split + scaled** (`pipeline/pool/registry.toml`): the Phase-1 `tech-news` group (which held CourtListener and Federal Register — neither tech news) is gone, replaced by 12 correctly-named groups: `government`, `legal`, `tech-ai`, `tech-general`, `philosophy` (all daily) plus 7 Reddit groups (`reddit-ai`, `reddit-law`, `reddit-philosophy`, `reddit-education`, `reddit-headlines`, `reddit-gaming`, `reddit-misc`, all weekly). 40 sources total: Phase 1's 5 (courtlistener and federal-register re-grouped, techcrunch moved not duplicated) + 7 new editorial (scotusblog, aba-journal, volokh, hacker-news, sep, aeon, daily-nous) + 28 Reddit subreddits, JR's URLs used verbatim.
+2. **Cadence + weekly rotation** (`pool_sources.py`): a `cadence` field (`daily`/`weekly`) on each group; a default run fetches every daily group plus exactly one weekly group chosen by ISO-week rotation (`_due_group_ids`, same day-ordinal-modulo shape as `shade_of_news.py`'s own category rotation, applied to groups/weeks instead of categories/days). `--group`/`--source`/`--all` all bypass the gate as verification aids.
+3. **Generic 429 backoff** in the shared HTTP layer (`_http_get`) used by both fetch_rss and fetch_api — one retry honoring `Retry-After`/`x-ratelimit-reset`, capped at 10s so one throttled source can't stall a run. Reasons are now HTTP-status-specific (`http_error:404`, `http_error:429`, `timeout`, `connect_error`) rather than just the exception class name.
+4. **`--status --no-probe`** — cached-only status read from `pool_state.json`, no live network, for use once the roster is large enough that probing every endpoint on every status call is rude.
+5. **Per-group item-count summary** printed after every non-status run, so the `max_items` cap is visible, not just asserted.
+6. **The live predictability proof**: deliberately broke `aba-journal`'s endpoint in the registry, ran `--all` for real — the run named it (`aba-journal:http_error:404`), wrote no output file for it, while the other 3 legal-group sources and everything else in scope still delivered. Reverted; re-ran; confirmed healthy again with real content.
+7. **4 new cadence/rotation tests** added to `test_pool_sources.py` (8 total, all green) covering: exactly-one-weekly-group-due, default run skips the not-due weekly group without reporting it missing, `--all` bypasses the gate, explicit `--group` bypasses the gate.
+
+### Files touched
+
+- `pipeline/pool/registry.toml` — rebuilt: 12 groups, 40 sources
+- `pipeline/pool/pool_sources.py` — cadence/rotation, generic 429 backoff, `--all`, `--status --no-probe`, per-group summary, HTTP-status-aware error classification
+- `pipeline/pool/test_pool_sources.py` — 4 new tests (8 total)
+- `research/data/pool/<source_id>/2026-08-01.json` — live output for every source that delivered this session (18 of 40 by end of session; see the Phase-2 Ack for the exact Reddit breakdown)
+- **Not touched:** `pipeline/news/shade_of_news.py`, Class B/C, the sentiment-gauge layer
+
+### Open follow-ups
+
+- **22 of 28 Reddit sources have not yet had a live successful fetch this session** — every attempt returned `http_error:429` under this sandbox's anonymous rate limit (observed as tight as ~1 request per 20-60s window, independent of User-Agent). They are correctly registered and correctly reported missing by name every time, never silently dropped — see the Ack for the full list. Worth a real-world retry from JR's own machine/IP, which will not share this sandbox's exhausted quota.
+- **Wiring DD-042 Phase 2b onto this pool** is still a separate, later packet (unchanged from Phase 1's flag).
+
+### What's brittle / assumptions
+
+- Reddit's anonymous RSS/Atom endpoint rate limit is observed, not documented — Reddit publishes no public SLA for it. The backoff-and-report design assumes occasional 429s are normal and treats them as a predictability-test success case (named absence), not a bug to chase.
+- The two Feedburner legal feeds (aba-journal, volokh) and the plain-`http://` one (volokh) are exactly as fragile as the DD card warned — aba-journal was trivial to break for the live proof, which is itself the evidence the card wanted.
+
+### Hand-off note to the next instance
+
+The registry shape held: Phase 2 added 35 sources and 7 groups as a config-only edit — zero new fetch code paths, only a new `cadence` field and its rotation logic. If Phase 3 (Class C, archive.org/MedlinePlus) needs on-demand query semantics that don't fit the FEED shape, that's expected — the DD card already scopes Class C as a different call shape, not a Class A extension.
+
+---
+
+## 2026-07-31 · DD-024 Phase 1 — the pool's walking skeleton (Class A)
+
+**Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-024-CBuild-phase1.md`
+**Operator:** JR
+**Branch:** `main` (no commit made this session — THE ROTATION: forge returns uncommitted, JR is sole committer)
+**Final commit on main:** unchanged — `995411a` was HEAD at session start and remains HEAD; this session's files are untracked/uncommitted
+**Deploy target:** n/a (pipeline plumbing, no site surface touched)
+
+### What the human was trying to do
+
+Cycle 8's keystone DD, Phase 1 only: build the walking skeleton of the external-content source pool — Class A (FEED) plus the source registry plus the missing-source predictability test — so the two waiting consumers (DD-042 Phase 2b, ALL_HEALTH's Dispatches seam) have a real foundation to draw from instead of the old 6-category round-robin. JR's reframe: *"more direct and expected"* — predictability, not coverage.
+
+### What shipped
+
+1. **`pipeline/pool/registry.toml`** — the source registry, config-only. Five named sources (courtlistener, federal-register, ars-technica, techcrunch, the-verge), all in one `group = "tech-news"` with a shared `user_agent` and `max_items = 5` cap. `group` is load-bearing now so Phase 2's ~42 feeds are a config edit, not a rewrite.
+2. **`pipeline/pool/pool_sources.py`** — one RSS/Atom reader (namespace-stripped, handles RSS 2.0 `<item>` and Atom `<entry>` — The Verge is Atom, the other two are RSS) and one API caller (CourtListener SEARCH API reusing `legal_fetch.load_courtlistener_token`; Federal Register documents API, no auth). `resolve_feed()` (site → feed via `<link rel="alternate">`) and `verify_feed()` (parseable + dated items) built per 1b, small, unused in the Phase-1 run path since all five endpoints were supplied direct. `--status` does a live reachability probe per source plus persisted last-success time (`pool_state.json`). Output: `research/data/pool/<source_id>/<YYYY-MM-DD>.json`, one file per source per day.
+3. **`pipeline/pool/test_pool_sources.py`** — the predictability test: a disabled source is asserted present in the run's `missing` list by name with reason `disabled`, and the other sources still deliver. Plus empty-fetch and fetch-error variants (`no_items`, `error:<ExceptionType>`). Mutation-tested live during this session: silenced the disabled-source report, confirmed `test_disabled_source_is_named_missing` FAILED, reverted, confirmed it passes again.
+4. **Live verification, all five sources real-fetched**, output files read back off disk (not trusted from return values) — real headlines, real URLs, real dates confirmed for each.
+
+### Files touched
+
+- `pipeline/pool/registry.toml` — new, the registry
+- `pipeline/pool/pool_sources.py` — new, fetch layer + CLI
+- `pipeline/pool/test_pool_sources.py` — new, predictability test suite
+- `pipeline/pool/pool_state.json` — new, runtime last-success/reachability state (written by the live verification run)
+- `research/data/pool/<source_id>/2026-07-31.json` × 5 — new, live-fetched output
+- `.gitignore` — added `pipeline/pool/pool.log` and `.pytest_cache/`
+- **Not touched:** `pipeline/news/shade_of_news.py`, `Diary Reports/`, anything Class B/C — all explicitly out of scope this phase
+
+### Open follow-ups
+
+- **Phase 2** — wire the ~30 Reddit feeds (8 groups) and Ms.G's ~12 editorial feeds using this registry shape; rewire `shade_of_news.py` onto the pool (deliberately not done this phase so the unattended chain keeps running).
+- **Class B (gallery/podcasts)** — blocked on JR's 7 signature-episode URLs; separate DD-044.
+- **Class C (lookup)** — Phase 3, archive.org + MedlinePlus.
+
+### What's brittle / assumptions
+
+- Two of Phase 2's real editorial feeds (ABA Journal, Volokh Conspiracy) are Feedburner and one is `http://` — a legacy Google service in decline. Not exercised this phase (Phase 1 is five sources only) but flagged per the kickoff as the most likely near-term missing-source-test trigger.
+- CourtListener Class-A feed here is a broad recent-opinions pull (`type=o`, `order_by=dateFiled desc`, no court filter) — a different query shape than `legal_fetch_queries.py`'s targeted CAFC/SCOTUS/CADC queries. Same token, same auth loader, deliberately different query — this is a "what's new" feed, not the legal-research fetch.
+- Console mojibake was observed reading UTF-8 curly-quotes back via a Windows terminal during verification — confirmed to be a display artifact only; the on-disk JSON bytes are correct UTF-8 (`’` etc.), not corrupted.
+
+### Hand-off note to the next instance
+
+The registry is genuinely the only place a source is named — Phase 2 should be additive TOML entries (new `[[group]]` blocks + `[[source]]` blocks referencing them), not code changes, unless a source needs a fetch `kind` this phase didn't anticipate (Reddit is still `kind = "rss"`, just needs its own group's `user_agent` set — that one line is already the intended seam). Do not touch `shade_of_news.py` until the Phase 2 rewiring DD says so explicitly.
+
+---
+
 ## 2026-07-25 · CATCH-UP — six weeks of vault-side work that landed in this repo
 
 > ⚠️ **This is a reconstruction, not a live handoff.** It covers 2026-06-13 → 2026-07-25, a gap where real work landed in this repo and no entry was written. Reconstructed from DD cards, `pipeline/DECISIONS.md`, and git history. Treat the *narrative* as reliable and the *per-session detail* as thinner than a real-time entry would be — that thinness is the cost of the gap and the reason it should not recur.

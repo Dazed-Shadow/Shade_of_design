@@ -1,0 +1,37 @@
+{
+  "source_id": "hacker-news",
+  "fetched_utc": "2026-08-01T13:22:52Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "RipGrep musl binaries occasionally segfault during very-large searches",
+      "url": "https://github.com/BurntSushi/ripgrep/issues/3494",
+      "published": "Sat, 01 Aug 2026 12:34:25 +0000",
+      "summary": "Comments"
+    },
+    {
+      "title": "Elevators",
+      "url": "https://john.fun/elevators",
+      "published": "Fri, 31 Jul 2026 15:17:28 +0000",
+      "summary": "Comments"
+    },
+    {
+      "title": "Flint: A Visualization Language for the AI Era",
+      "url": "https://microsoft.github.io/flint-chart/",
+      "published": "Sat, 01 Aug 2026 02:45:09 +0000",
+      "summary": "Comments"
+    },
+    {
+      "title": "Manual: •.,:;?·",
+      "url": "https://type.today/en/journal/dots",
+      "published": "Thu, 30 Jul 2026 01:05:42 +0000",
+      "summary": "Comments"
+    },
+    {
+      "title": "qm – Multiplayer agent harness for work",
+      "url": "https://github.com/yc-software/qm",
+      "published": "Fri, 31 Jul 2026 18:04:58 +0000",
+      "summary": "Comments"
+    }
+  ]
+}
