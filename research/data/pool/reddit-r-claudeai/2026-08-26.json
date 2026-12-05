@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-08-26T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "List of Latest Discussion Hubs on r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vt5drr/list_of_latest_discussion_hubs_on_rclaudeai/",
+      "published": "2026-08-20T01:22:04+00:00",
+      "summary": "Please choose one of the following dedicated Discussion Hubs discussing topics relevant to your issue. UPDATE: All Discussion Hubs will now be automatically refreshed regularly (for most, weekly) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See: User Problem Report Log and Surge Detector UPDATE: Al"
+    },
+    {
+      "title": "There have been many people here making games using Claude so we made r/ClaudeGameDev!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vf7r32/there_have_been_many_people_here_making_games/",
+      "published": "2026-08-04T11:33:01+00:00",
+      "summary": "I regularly see people posting their games and game assets here that are made or assisted with Claude. With some of the potential we&#39;ve seen, it would be nice to gather all of those games and showcase them one place. If you are working or interested in game dev using Claude, feel free to visit r/ClaudeGameDev ! &#32; submitted by &#32; /u/jogalleciez [link] &#32; [comments]"
+    },
+    {
+      "title": "What my wife’s Claude knows about me.",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vyo76q/what_my_wifes_claude_knows_about_me/",
+      "published": "2026-08-26T05:41:48+00:00",
+      "summary": "&#32; submitted by &#32; /u/mayonade [link] &#32; [comments]"
+    },
+    {
+      "title": "Claude in a box",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vy40r2/claude_in_a_box/",
+      "published": "2026-08-25T16:04:04+00:00",
+      "summary": "&#32; submitted by &#32; /u/InsidiousApe [link] &#32; [comments]"
+    },
+    {
+      "title": "I built \"Omegle for political debates\": you get matched with a person who disagrees, and Claude Haiku judges the debate live.",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vy7ue3/i_built_omegle_for_political_debates_you_get/",
+      "published": "2026-08-25T18:19:10+00:00",
+      "summary": "Really wanted to do a project using a claude API, so I got this done and ready! Like everyone else I miss Omegle, and like everyone else I&#39;ve watched people scream past each other in comment sections. So I spent the last months building Policon (policon.net), random video-call matching, except instead of pairing you with anyone, it deliberately pairs you with the person whose politics are furthest from yours. The twist is the judge. A lightweight LLM (Claude Haiku) listens to the debate as i"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-10-16T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "List of Latest Discussion Hubs on r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vt5drr/list_of_latest_discussion_hubs_on_rclaudeai/",
+      "published": "2026-08-20T01:22:04+00:00",
+      "summary": "Please choose one of the following dedicated Discussion Hubs discussing topics relevant to your issue. UPDATE: All Discussion Hubs will now be automatically refreshed regularly (for most, weekly) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See: User Problem Report Log and Surge Detector UPDATE: Al"
+    },
+    {
+      "title": "Show us what you've created with Claude!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x64fcl/show_us_what_youve_created_with_claude/",
+      "published": "2026-10-14T22:01:01+00:00",
+      "summary": "Inspired by this popular post, this is a weekly post for everyone to show what they have been working on that helps you or that you&#39;re proud of! &#32; submitted by &#32; /u/sixbillionthsheep [link] &#32; [comments]"
+    },
+    {
+      "title": "That is an awesome toddler-level explanation.",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x6tpki/that_is_an_awesome_toddlerlevel_explanation/",
+      "published": "2026-10-15T18:35:46+00:00",
+      "summary": "&#32; submitted by &#32; /u/Garaad252 [link] &#32; [comments]"
+    },
+    {
+      "title": "Just got access to mythos!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x6vn7r/just_got_access_to_mythos/",
+      "published": "2026-10-15T19:49:15+00:00",
+      "summary": "Pretty neat model, Tried it out on a relatively small but spread out task last night. It was pretty competent and even left a note to opus 5.5 on how it should improve its workflow to stop over-engineering and committing the same mistakes it’s been doing every session. Very excited to use this model in the future. &#32; submitted by &#32; /u/Legitimate_Pop_7557 [link] &#32; [comments]"
+    },
+    {
+      "title": "Vibe coded a 16 KB FPS game as an experiment",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x78955/vibe_coded_a_16_kb_fps_game_as_an_experiment/",
+      "published": "2026-10-16T05:54:46+00:00",
+      "summary": "I wanted to see how far I could get by vibe coding something that normally takes deep demoscene knowledge. Ended up with a small FPS that fits in 16 KB I used Fable 5 High for the initial planning and Opus 5.5 High for implementation, polishing and optimization The game: You’re blind, underground. Your scanner fires sonar pulses at three frequencies. A pulse briefly lights up walls and enemies, then the map fades back to a faint trace. Every pulse is also noise, and everything down there hunts b"
+    }
+  ]
+}

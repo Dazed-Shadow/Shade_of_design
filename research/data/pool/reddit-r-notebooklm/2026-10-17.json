@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-notebooklm",
+  "fetched_utc": "2026-10-17T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "Chat in NotebookLM: A powerful, goal-focused AI research partner",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1ojrc82/chat_in_notebooklm_a_powerful_goalfocused_ai/",
+      "published": "2025-10-30T05:21:57+00:00",
+      "summary": "&#32; submitted by &#32; /u/MatricesRL [link] &#32; [comments]"
+    },
+    {
+      "title": "Out of nowhere, all the answers the AI gives me in my main notebook are giving me errors",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1x7v02t/out_of_nowhere_all_the_answers_the_ai_gives_me_in/",
+      "published": "2026-10-16T23:15:22+00:00",
+      "summary": "about 1 or 2 weeks ago it&#39;s becoming more and more unusable for me. In the beginning, 4 out of 10 answers were simply disappearing after being generated and I would get the &quot;unable to answer&quot; message right after, instead of the answer. Now every single answer it gives me is just giving error after error. wtf is happening? is this happening to anyone else? I did not change a thing in my notebook, I&#39;ve been using it for months and it&#39;s the only one I use, with 80 sources in i"
+    },
+    {
+      "title": "Problemas con generación de archivos notebooklm/gemini lm",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1x6w8y9/problemas_con_generación_de_archivos/",
+      "published": "2026-10-15T20:11:51+00:00",
+      "summary": "No se si a los demás les pasa lo mismo que a mi, pero tengo un lio con el generador de archivos de notebook lm que no veas. Yo suelo usar mucho esta IA para sobretodo, estudiar y hacerme apuntes/esquemas/videos o podcast de repaso. Yo uso varias cuentas para no agotar el limite diario. El problema es, según con que cuenta este en notebook lm, si le pido un pdf me lo genera para imprimirlo y todo bien, o empieza a darme largas, diciendo que no puede generarlo, etc. Y, generándome en lugar del pdf"
+    },
+    {
+      "title": "Is there a way to set certain instructions for all podcast overviews across all notebooks?",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1x69acp/is_there_a_way_to_set_certain_instructions_for/",
+      "published": "2026-10-15T01:49:44+00:00",
+      "summary": "I&#39;m a social work student and if I hear the hosts say &quot;just to be clear, we&#39;re not taking a political side&quot; one more time when I&#39;m trying to summarize an academic reading about structural racism, I&#39;m going to scream. &#32; submitted by &#32; /u/profriversong [link] &#32; [comments]"
+    },
+    {
+      "title": "NotebookLM never sees the charts on a web page or anything shown on screen in a YouTube video. It only gets the text",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1x5qm5h/notebooklm_never_sees_the_charts_on_a_web_page_or/",
+      "published": "2026-10-14T13:01:12+00:00",
+      "summary": "This explains a lot of &quot;why doesn&#39;t it know about X&quot; moments. Straight from Google&#39;s help page on adding sources: Web pages: &quot;Only the text content of the given HTML webpage is scraped.&quot; Images, embedded videos and linked pages aren&#39;t imported, and paywalled pages aren&#39;t supported. So the chart, the table rendered as an image, the infographic, the diagram, none of it exists for NotebookLM. YouTube: &quot;Only the text transcript of the video is imported.&quot;"
+    }
+  ]
+}

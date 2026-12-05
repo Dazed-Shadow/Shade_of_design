@@ -1,0 +1,13 @@
+{
+  "provider": "archive-org",
+  "query": "constitutional law due process",
+  "purpose": "phase3-verification",
+  "found": true,
+  "answer": "This registration archives a completed legal-philosophical manuscript that indicts the discretionary regime governing American family law. It argues that family courts routinely delegate constitutional decision-making to unelected clinicians and evaluators operating without standards, accountability, or rights-based boundaries. The paper proposes a concrete remedy: that the U.S. Supreme Court formally recognize a fit parent's constitutional right to a developmentally rich relationship with their child — and the child’s reciprocal right to both fit parents — as protected under the 14th Amendment. It defines a constitutional floor beneath which no state or institutional actor may intrude, absent due process and narrowly tailored findings of harm. This work complements and builds upon the companion paper, The Best Interest of the Child: The Real Definition, also registered on OSF.",
+  "citation": {
+    "url": "https://archive.org/details/osf-registrations-6udq4-v1",
+    "title": "The Shadow Judiciary: Family Law's Unconstitutional Regime of Therapeutic Discretion and Parental Erasure"
+  },
+  "archived_url": null,
+  "fetched_utc": "2026-08-01T17:13:08Z"
+}

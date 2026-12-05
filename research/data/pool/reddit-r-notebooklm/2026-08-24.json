@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-notebooklm",
+  "fetched_utc": "2026-08-24T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "Chat in NotebookLM: A powerful, goal-focused AI research partner",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1ojrc82/chat_in_notebooklm_a_powerful_goalfocused_ai/",
+      "published": "2025-10-30T05:21:57+00:00",
+      "summary": "&#32; submitted by &#32; /u/MatricesRL [link] &#32; [comments]"
+    },
+    {
+      "title": "Prompts for Notebook LM",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1vwn42y/prompts_for_notebook_lm/",
+      "published": "2026-08-24T00:00:27+00:00",
+      "summary": "&#32; submitted by &#32; /u/ConfusionConstant847 [link] &#32; [comments]"
+    },
+    {
+      "title": "Is the Audio Overview not playing bug happening to everyone else?",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1vwk4tj/is_the_audio_overview_not_playing_bug_happening/",
+      "published": "2026-08-23T21:52:00+00:00",
+      "summary": "I started getting this weird issue when my newly created audio overviews won&#39;t play at all on web, on mobile it will play but like over after two or three mins, while video overview plays just fine... &#32; submitted by &#32; /u/Hour_Reserve_7376 [link] &#32; [comments]"
+    },
+    {
+      "title": "Newly Generated Audios Won't Play",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1vw7gdh/newly_generated_audios_wont_play/",
+      "published": "2026-08-23T13:38:21+00:00",
+      "summary": "Pretty much what the title says, any audio overviews I&#39;ve generated in the past few days won&#39;t play. The weird part is that old ones still play just fine. They can also still be downloaded directly and be played that way, but they won&#39;t play on the website. &#32; submitted by &#32; /u/BigG0328 [link] &#32; [comments]"
+    },
+    {
+      "title": "Notebooks not uploading images into sources?",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1vw2ql5/notebooks_not_uploading_images_into_sources/",
+      "published": "2026-08-23T09:36:20+00:00",
+      "summary": "I&#39;m trying to upload some visual references into my notebooks, but some of them refuse to upload with no clear reason why. It just says a generic error &quot;This image content is not supported&quot;. The images aren&#39;t &#39;unsavoury&#39; in any way - nor are they large file sizes etc. I&#39;ve tried making small edits to them - cropping, resizing, adding a mark to them - to make them look different to the notebook, along with converting between different formats, to no avail. Whether it"
+    }
+  ]
+}

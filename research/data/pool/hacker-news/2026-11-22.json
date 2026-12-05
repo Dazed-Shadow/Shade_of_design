@@ -1,0 +1,42 @@
+{
+  "source_id": "hacker-news",
+  "fetched_utc": "2026-11-23T00:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "Progress map for the Lean formalization of Alessandro Masullo's manuscript",
+      "url": "https://claude.ai/artifact/CtQyX8qfYAF822bgHJHHE3",
+      "published": "Sun, 22 Nov 2026 23:12:10 +0000",
+      "summary": "Comments",
+      "body": "Claude Artifact Content is user-generated and unverified."
+    },
+    {
+      "title": "The Birds of GTA 6: A Field Guide to Vice City and Leonida's Wildlife",
+      "url": "https://www.audubon.org/magazine/birds-of-gta-6-field-guide-vice-city-wildlife",
+      "published": "Sun, 22 Nov 2026 19:10:34 +0000",
+      "summary": "Comments",
+      "body": ""
+    },
+    {
+      "title": "A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth",
+      "url": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth",
+      "published": "Sun, 22 Nov 2026 21:01:16 +0000",
+      "summary": "Comments",
+      "body": "A beginner's guide to Local AI with Inkling, Qwen, and Unsloth | GPU Partner Skip to content GPU partner Inventory ▾ Systems Memory Storage GPU Cloud Compute View all inventory → Resources ▾ Blog Announcements VRAM calculator Reference Workloads Contact About Build a system Reach a human Build a system Reach a human Home / Blog A beginner's guide to Local AI with Inkling, Qwen, and Unsloth We have AI at home! Set up your own free personal ChatGPT on your PC with Unsloth and Inkling or Qwen. It's private, and the whole house can use it. By Jerry James · Nov 22, 2026 With the launch of open-weight models like Qwen, cloud-based LLM providers seem like they're more of infrastructure or appliance businesses when it comes to most routine tasks that an AI model can handle. OpenAI and Anthropic have displayed a pattern of dropping model quality in the 'latest' version and controlling exactly what you're allowed to run on their models. Add to this ballooning costs and privacy concerns, and we get a pretty good case for moving away from this 'convenient' cloud experience. That's basically where I was too. I wanted to offload certain token-heavy research, data collection, or coding tasks to an AI model without staring at usage limits all day. So, as any reasonable human being would do, I decided to set up my own local AI : a Claude and ChatGPT replacement that runs at home on my own hardware. Since this was my first attempt, my primary focus was keeping it simple and hosting it on Windows. If you're a beginner, you can follow along to get one going on your home network too. Once you have the hardware sorted, it takes about 10-15 minutes (excluding download times). The short version Install Unsloth Desktop, download a quantized AI model that fits your GPU's VRAM, set your context size, and turn on LAN access so everyone at home can use it. What Do You Need to Run a Local AI at Home? Not much (other than the hardware). Here's a short list: A Windows PC with a graphics card (GPU). The more video memory (VRAM) it has, the bigger the model it can run. I'm using an RTX 5090 with 32GB VRAM for this setup. Unsloth Desktop. A free app that 'serves' the AI model to you through a chat interface. Get it from Unsloth . An AI model sized to fit your GPU. We'll pick one in the next section. That's it. No terminal commands, Python environments, or subscriptions required. Which AI Model Can Your GPU Run? It depends on how much VRAM your graphics card has. As a rough guide, 8-12GB of VRAM handles smaller 9B-12B models, while 32GB comfortably runs 27B-35B models with plenty of room for long conversations. On consumer-grade hardware, we'll need smaller models. The full-size Qwen model sits at around 56GB and won't really fit on a consumer graphics card unless you're running a Mac with unified memory. That's where quantization comes in. What Is Quantization? Quantization shrinks a model by compressing weights and moving to a lower precision. You basically trade some accuracy fo"
+    },
+    {
+      "title": "Cathedral floor emerges in Sudan, revealing one of the biggest medieval churches",
+      "url": "https://apnews.com/article/sudan-antiquities-nubia-cathedral-1b16f67da881ee5592de4481ee55c527",
+      "published": "Wed, 18 Nov 2026 15:43:29 +0000",
+      "summary": "Comments",
+      "body": ""
+    },
+    {
+      "title": "GL.iNet Security Notice 2026-11-20",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20",
+      "published": "Sun, 22 Nov 2026 23:06:37 +0000",
+      "summary": "Comments",
+      "body": "GL.iNet Security Notice 2026-11-20 Skip to content Black Friday Is Live – Up to 15% Off 🔔 Already had an account on our previous store? Activate it here Products New Releases Flint 4 (GL-BE14000) New PAS100 (GL-PAS100) Upcoming PAS1200 (GL-PAS1200) Upcoming Mango 2 (GL-MG1300) New Umino D1 Mini & D1 Pro Upcoming Umino Travel Cam T1 (UM-T1) Upcoming Travel Routers Slate Series Slate 7 Pro (GL-BE10000) New Slate 7 (GL-BE3600) View All Slate Series Beryl Series Beryl 7 (GL-MT3600BE) Beryl AX (GL-MT3000) View All Beryl Series Mudi Series Mudi 7 (GL-E5800) New Mudi (GL-E750) View All Mudi Series Mini Routers Series Mango 2 (GL-MG1300) New Mango (GL-MT300N-V2) View All Mini Routers Series Home Routers Flint Series Flint 4 (GL-BE14000) New Flint 3 (GL-BE9300) View All Flint Series Spitz Series Spitz AX (GL-X3000) Spitz Plus (GL-X2000) View All Spitz Series Brume Series Brume 3 (GL-MT5000) Brume 2 (GL-MT2500) View All Brume Series Velica Series Velica 7 Mesh Hub (GL-VB7200BE) Dual-band Wi-Fi 7 Mesh Hub Velica 7 Mesh Node (GL-VB3600BE) Dual-band Wi-Fi 7 Mesh Node View All Velica Series Enterprise Routers Puli Series Puli AX (GL-XE3000) Puli (GL-XE300) View All Puli Series HaLow Series HaLowLink 2 View All HaLow Series IoT Series GL-S20 GL-S200 View All IoT Series Collie Series Collie (GL-X300B) View All Collie Series Remote KVMs Comet Series Comet X (GL-RM4PE) New Comet Q (GL-RMQ1) New Comet 5G (GL-RM10RC) New Comet Pro (GL-RM10) View All Comet Series Private Access PAS Series PAS100 (GL-PAS100) Upcoming PAS1200 (GL-PAS1200) Upcoming View All PAS Series Umino: Cameras Umino Series Umino Travel Cam T1 (UM-T1) Upcoming Umino D1 Mini & D1 Pro Upcoming Umino Field Cam F1 (UM-F1) Upcoming View All Umino Series Lafaer: Smart Home Lafaer Series LWR02 New Sense+ Series LWR01 SL380 View All Lafaer Series SIMPoYo: Mobile Data SIMPoYo Series SIMPoYo uFi SIMPoYo eSIM SIMPoYo Cards View All SIMPoYo Series Accessories Accessories ATX Board M2 Dev Board Fingerbot (FGB-01) Thread Dev Board View All Accessories Compare Black Friday Enterprise 5G & Cellular Networking Centralized Device Management Secure Remote Access SMB Network Solutions IoT Network Management Become Our Distributor Explore Partnership Program Distributor Program All Use Cases Where to Buy Contact Our Sales Member Benefits Loyalty Program Referral Program Community About GL.iNet Our Story Media Center Blog Join GL.iNet Benefits Educational Discount Influencers Program Affiliate Programs Beta Testing Program Connect with Us Global Exhibitions & Events Forum Discord Youtube Facebook Instagram Newsletters Want to be a part of our vibrant community? Learn More Support Firmwares & Downloads Firmware Status Updates Router Firmware Downloads KVM Firmware Downloads Router SDK Features Router App KVM App IoT Tool App Documentation Datasheet Center Support Docs OpenWrt SDK Security Updates Quick Service Contact Us Track Your Order Where to Buy Shipping Policy Warranty & Returns & Refunds Phone Service Appointment "
+    }
+  ]
+}

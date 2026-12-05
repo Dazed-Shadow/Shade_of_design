@@ -1,0 +1,13 @@
+{
+  "provider": "archive-org",
+  "query": "https://this-domain-should-not-exist-zzqxwv12345.example.invalid/",
+  "purpose": "phase3-verification",
+  "found": false,
+  "answer": "No archived snapshot found for this URL.",
+  "citation": {
+    "url": "https://this-domain-should-not-exist-zzqxwv12345.example.invalid/",
+    "title": null
+  },
+  "archived_url": null,
+  "fetched_utc": "2026-08-01T17:13:18Z"
+}

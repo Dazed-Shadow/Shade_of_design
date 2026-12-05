@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-10-13T12:02:27Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "r/ClaudeAI List of Ongoing Megathreads",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1s7fepn/rclaudeai_list_of_ongoing_megathreads/",
+      "published": "2026-03-30T03:18:44+00:00",
+      "summary": "Please choose one of the following dedicated Megathreads discussing topics relevant to your issue. UPDATE: Images and videos are now available in all comments (for now) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See https://www.reddit.com/r/ClaudeAI/comments/1t33k25/rclaudeai_user_problem_report_"
+    },
+    {
+      "title": "Show us what you've created with Claude!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x09pjt/show_us_what_youve_created_with_claude/",
+      "published": "2026-10-07T22:01:07+00:00",
+      "summary": "Inspired by this popular post, this is a weekly post for everyone to show what they have been working on that helps you or that you&#39;re proud of! &#32; submitted by &#32; /u/sixbillionthsheep [link] &#32; [comments]"
+    },
+    {
+      "title": "Damage control (by @CaptainInsightX)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x4662c/damage_control_by_captaininsightx/",
+      "published": "2026-10-12T16:16:13+00:00",
+      "summary": "&#32; submitted by &#32; /u/mahamara [link] &#32; [comments]"
+    },
+    {
+      "title": "Someone used Claude to get a years-old pothole fixed in two days",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x4s9hp/someone_used_claude_to_get_a_yearsold_pothole/",
+      "published": "2026-10-13T09:41:02+00:00",
+      "summary": "My favorite Claude story this week is about a pothole. Years of complaints by a Dutch office, zero action. Then a person gave Claude 6 photos. It rebuilt the hole in 3D and simulated a 30 km/h hit. Video went to city hall. Fixed in 2 days. Petitions are for people without Claude. What would you fix this way? Here is the original: https://x.com/yelkhayami/status/2108227066621465007?s=20 &#32; submitted by &#32; /u/Ok-Motor-9812 [link] &#32; [comments]"
+    },
+    {
+      "title": "My Opus said reverse engineering does not work??",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x4lwud/my_opus_said_reverse_engineering_does_not_work/",
+      "published": "2026-10-13T03:15:14+00:00",
+      "summary": "We’re all aware of the current scene of decompiling and “natively” running a game on Windows or Linux. It’s like every time I open Reddit, a new game has been ported to a platform it wasn’t released on. I wanted to give it a shot so I pointed to Opus 5.5 to a folder with the files for Thief 3: Deadly Shadows (2GB) and asked it decompile and run it on my M5 MacBook Pro. It said the process “takes years” and clearly said it can’t do that. Then I pointed it to the REA repo. It downloaded Ghidra and"
+    }
+  ]
+}

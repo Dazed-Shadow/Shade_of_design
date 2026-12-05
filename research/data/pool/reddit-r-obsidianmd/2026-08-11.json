@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-obsidianmd",
+  "fetched_utc": "2026-08-11T14:28:13Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "The future of Obsidian plugins",
+      "url": "https://www.reddit.com/r/ObsidianMD/comments/1tb6m7f/the_future_of_obsidian_plugins/",
+      "published": "2026-05-12T16:23:53+00:00",
+      "summary": "We&#39;re very excited to share with you the brand new Obsidian Community site and developer dashboard. Let us know what you think 🥰 And yes, the entire backlog of queued submissions has been reviewed now! Learn more on the blog: https://obsidian.md/blog/future-of-plugins/ &#32; submitted by &#32; /u/kepano [link] &#32; [comments]"
+    },
+    {
+      "title": "Obsidian Community resources",
+      "url": "https://www.reddit.com/r/ObsidianMD/comments/1ieln9w/obsidian_community_resources/",
+      "published": "2025-01-31T18:30:45+00:00",
+      "summary": "Welcome to r/ObsidianMD ! This subreddit is a space to discuss, share, and learn about Obsidian. Before posting, check out the following resources to find answers, report issues, or connect with the community. We also really do enjoy your memes, but they belong in the r/ObsidianMDMemes subreddit. :) Please be sure to read our Code of Conduct to help make this space an awesome place to discuss all things Obsidian. Please, don&#39;t be a shill . Official resources In addition to Reddit, there are "
+    },
+    {
+      "title": "I went a little crazy.... Here's my Dashboard!",
+      "url": "https://www.reddit.com/r/ObsidianMD/comments/1vlht2n/i_went_a_little_crazy_heres_my_dashboard/",
+      "published": "2026-08-11T13:41:23+00:00",
+      "summary": "Went a little crazy, every nav button is clickable with its own dashboard. &#32; submitted by &#32; /u/FlakyHurry8153 [link] &#32; [comments]"
+    },
+    {
+      "title": "Simple Tip: Drag Files to Create Wikilinks",
+      "url": "https://www.reddit.com/r/ObsidianMD/comments/1vlowk1/simple_tip_drag_files_to_create_wikilinks/",
+      "published": "2026-08-11T18:00:26+00:00",
+      "summary": "Maybe I&#39;m the last one to figure this out, but today I realized: You can drag files from the left-nav bar into a note, and it will automatically create the wikilink. I&#39;m a heavy cross-linker, and have been using Obsidian for 6 months without realizing this. I&#39;ve been dealing with the pain of searching after starting [[ . My day has gotten immensely better. Sharing in case this helps anyone else. &#32; submitted by &#32; /u/imsoupercereal [link] &#32; [comments]"
+    },
+    {
+      "title": "I couldn't find a plugin that let me write in a tree of cards, so I built one (Visual Card Writer)",
+      "url": "https://www.reddit.com/r/ObsidianMD/comments/1vllagz/i_couldnt_find_a_plugin_that_let_me_write_in_a/",
+      "published": "2026-08-11T15:51:03+00:00",
+      "summary": "I write long-form pieces in Obsidian - articles, talks, scripts - and I&#39;ve never been able to think in a straight line. I write in chunks and then work out where they go. In a normal note that means scrolling up and down, cutting and pasting paragraphs, and losing my place every time. I spent a good while looking for a plugin that would let me see and edit a note as a tree of cards. I couldn&#39;t find one. Gingko Writer and Branch Writing do this well, but they&#39;re separate apps with the"
+    }
+  ]
+}

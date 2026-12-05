@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-openai",
+  "fetched_utc": "2026-08-26T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "Previewing GPT‑5.6 Sol: Next-Generation Model | OpenAI",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1ugljgh/previewing_gpt56_sol_nextgeneration_model_openai/",
+      "published": "2026-06-26T22:45:39+00:00",
+      "summary": "&#32; submitted by &#32; /u/MatricesRL [link] &#32; [comments]"
+    },
+    {
+      "title": "AMA on our DevDay Launches",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1o1j23g/ama_on_our_devday_launches/",
+      "published": "2025-10-08T18:39:36+00:00",
+      "summary": "It’s the best time in history to be a builder. At DevDay [2025], we introduced the next generation of tools and models to help developers code faster, build agents more reliably, and scale their apps in ChatGPT. Ask us questions about our launches such as: AgentKit Apps SDK Sora 2 in the API GPT-5 Pro in the API Codex Missed out on our announcements? Watch the replays: https://youtube.com/playlist?list=PLOXw6I10VTv8-mTZk0v7oy1Bxfo3D2K5o&amp;si=nSbLbLDZO7o-NMmo Join our team for an AMA to ask que"
+    },
+    {
+      "title": "OpenAI Just Dropped Benchmarks for Their Own Chip, Jalapeño, and It's Beating Nvidia's GB300",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1vyd7lv/openai_just_dropped_benchmarks_for_their_own_chip/",
+      "published": "2026-08-25T21:30:04+00:00",
+      "summary": "After months of vague teaser talk, OpenAI put real numbers on the table for Jalapeño, the inference chip built with Broadcom. Testing ran through InferenceX, SemiAnalysis&#39;s public benchmark, across three open models: GPT-OSS 120B, DeepSeek R1 670B, and Kimi K2.5 1T. Against Nvidia&#39;s GB200 and GB300 rack systems: 1.5x to 1.9x more throughput per kilowatt 1.7x to 3.6x lower end-to-end latency At the fastest, lowest-latency settings, up to 8.6x to 104x more throughput per kilowatt That&#39;"
+    },
+    {
+      "title": "New $100 Business Plan (2 seat minimum). They finally did it. My team just switched over. This is why 5h limits are back.",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1vygebh/new_100_business_plan_2_seat_minimum_they_finally/",
+      "published": "2026-08-25T23:38:46+00:00",
+      "summary": "I am sure it was pure coincidence for 5H limits came to Plus users where Biz users got an upgrade ;). This is perfect for my team but OpenAI showing what customers they are pricing for. &#32; submitted by &#32; /u/Bloated_Plaid [link] &#32; [comments]"
+    },
+    {
+      "title": "OpenAI bans Russia-linked ChatGPT accounts promoting a think tank built on copied papers",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1vyhfct/openai_bans_russialinked_chatgpt_accounts/",
+      "published": "2026-08-26T00:21:56+00:00",
+      "summary": "&#32; submitted by &#32; /u/ryanmerket [link] &#32; [comments]"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-08-25T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "List of Latest Discussion Hubs on r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vt5drr/list_of_latest_discussion_hubs_on_rclaudeai/",
+      "published": "2026-08-20T01:22:04+00:00",
+      "summary": "Please choose one of the following dedicated Discussion Hubs discussing topics relevant to your issue. UPDATE: All Discussion Hubs will now be automatically refreshed regularly (for most, weekly) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See: User Problem Report Log and Surge Detector UPDATE: Al"
+    },
+    {
+      "title": "There have been many people here making games using Claude so we made r/ClaudeGameDev!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vf7r32/there_have_been_many_people_here_making_games/",
+      "published": "2026-08-04T11:33:01+00:00",
+      "summary": "I regularly see people posting their games and game assets here that are made or assisted with Claude. With some of the potential we&#39;ve seen, it would be nice to gather all of those games and showcase them one place. If you are working or interested in game dev using Claude, feel free to visit r/ClaudeGameDev ! &#32; submitted by &#32; /u/jogalleciez [link] &#32; [comments]"
+    },
+    {
+      "title": "I built a handwriting notebook app where Claude writes back and it's the most fun I've had learning in years",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vxqbzs/i_built_a_handwriting_notebook_app_where_claude/",
+      "published": "2026-08-25T05:02:43+00:00",
+      "summary": "I learn best by writing things out on paper and structuring my thoughts that way, and nothing really combined that slower, more exploratory kind of learning with Claude. So for the past few weeks I&#39;ve been building an app on my Daylight DC-1: a journaling / note-taking space where learning isn&#39;t relegated to something that happens between work sessions. The process is : I create a note, start exploring a topic through writing, and Claude writes back on the page and explores the ideas wit"
+    },
+    {
+      "title": "Claude thinking in Russian",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vxsgpx/claude_thinking_in_russian/",
+      "published": "2026-08-25T07:03:02+00:00",
+      "summary": "Does Claude think in Russian while building something? Have you experienced this? &#32; submitted by &#32; /u/Good_Sapien [link] &#32; [comments]"
+    },
+    {
+      "title": "What I Built with Claude - sweet potatoes",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vx6fyn/what_i_built_with_claude_sweet_potatoes/",
+      "published": "2026-08-24T15:44:19+00:00",
+      "summary": "Yes, I know this sub is mainly for programming work with Claude, but I actually built these sweet potatoes with Claude (more or less). I was sitting there in winter wondering if I could manage an entire season with Claude... and I went for it. Not perfect, and in many parts quite clumsy, but the results are breathtaking. I started planning the greenhouse with Claude in March to grow the seedlings….with the Claude app and a project folder, then discovered connectors, then CoWork, then Claude Code"
+    }
+  ]
+}
