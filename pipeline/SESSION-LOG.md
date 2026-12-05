@@ -17,6 +17,191 @@ what's brittle, and what the human is actually trying to do next.
 
 ---
 
+## 2026-08-01 · DD-042 Phase 2c — selection prefers real bodies, cross-day memory, the voice register
+
+**Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-042-CBuild-phase2c-selection-and-voice.md`
+**Operator:** JR
+**Branch:** `main` (no commit made this session — THE ROTATION: forge returns uncommitted, JR is sole committer)
+**Final commit on main:** unchanged from session start; this session's files are untracked/uncommitted
+**Deploy target:** n/a (pipeline plumbing)
+
+### What the human was trying to do
+
+Phase 2b doubled what reaches the model but the brief still didn't read the way JR wanted — the desk closeout found `build_prompt`'s "write ONE sentence" instruction was untouched since v1, so the output cap raise had nothing spending it. But raising the word count alone would have made things worse: today's live brief showed the CourtListener card (`empty_extract`, no body at all) getting padded with hedge-phrase filler ("it's exactly the kind of X that Y") specifically because it had nothing real to say. So this packet is three fixes shipped together: selection stops anchoring on cards that can't carry prose, a cross-day ledger stops repeating the same headline across quiet days, and only then does the voice register change — richer prose for cards with real substrate, strictly title-bound terseness for the rest.
+
+### What shipped
+
+1. **`body_state` classification** (`RICH_BODY_MIN_CHARS = 400`) — every card is tagged "rich" or "terse" once at read time, uniformly regardless of *why* it's terse (missing body, `empty_extract`, or merely short).
+2. **The consumption ledger** (`pipeline/news/served_state.json`, mirroring `pool_state.json`'s own shape) — `{url: first_served_date}`, pruned to a 14-day window on every write, written ONLY after a successful brief write (never on an idempotent skip, Saturday-off, or a run that fails before the write completes — falls out of normal control flow, no special guard needed).
+3. **Selection ranking rewritten** (`_pick_from_group`): not-previously-served dominates, then `body_state == rich`, then existing feed order. Never leaves a slot empty to avoid a terse card; when every candidate in a group is already served, takes the least-recently-served one and marks it a repeat rather than silently emptying the slot.
+4. **The voice register**: `build_prompt` now labels each card `REGISTER=RICH` or `REGISTER=TERSE` by index and gives the model two distinct instruction sets — 2-4 sentences with a concrete opening, a point-of-view claim, and a closing hook for rich cards (voice borrowed from the legal field-clerk register, form not borrowed); exactly one sentence, strictly title-bound, with the specimen padding construction explicitly banned by name, for terse cards.
+5. **The log line grows** `cards=N rich=N terse=N repeats=N`, computed from the final post-trim card list (not a pre-trim counter, since `trim_to_budget` can drop cards).
+6. **`pipeline/news/test_shade_of_news.py`** (new, 15 tests) — the first pytest coverage this file has ever had, scoped to the new stateful surface: ledger pruning/idempotency/same-day-exclusion, selection precedence, `body_state`'s exact boundary.
+
+### Files touched
+
+- `pipeline/news/shade_of_news.py` — selection ranking, the ledger, the two-register prompt, the extended log line
+- `pipeline/news/test_shade_of_news.py` — new
+- `pipeline/news/served_state.json` — new (clean `{}` after verification)
+
+### Open follow-ups
+
+- THE GAP (Political/World, design, indie-music pool sources) remains untouched, per JR's standing ruling.
+- `RICH_BODY_MIN_CHARS = 400` wasn't stress-tested at its exact boundary against real content this session (everything real was either ~3000 chars or 0) — not a finding against the number, just unexercised at the edge.
+
+### What's brittle / assumptions
+
+- CourtListener will keep surfacing as the Legal anchor's terse fallback whenever its rich siblings are all in the 14-day-served ledger — this is fix 1 + fix 2 working as intended, not a defect, but it ties the Legal slot's average richness to how fast the other three legal sources' real supply turns over.
+
+### Hand-off note to the next instance
+
+The two-register comparison is worth re-reading if anyone doubts the fix mattered: same model, same live data, same run — the terse CourtListener card dropped from a padded, hedging sentence to one flat, title-bound fact, while the rich Hacker News card gained a real point of view and a closing hook. That comparison lives in this phase's kickoff Ack, quoted in full.
+
+---
+
+## 2026-08-01 · DD-042 Phase 2b — pool wiring + the meat fix (Parts A and B, both shipped)
+
+**Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-042-CBuild-phase2b-pool-wiring.md`
+**Operator:** JR
+**Branch:** `main` (no commit made this session — THE ROTATION: forge returns uncommitted, JR is sole committer)
+**Final commit on main:** unchanged from session start; this session's files are untracked/uncommitted
+**Deploy target:** n/a (pipeline plumbing + vault content)
+
+### What the human was trying to do
+
+This is DD-024's real acceptance test: until a consumer actually draws from the pool, the pool is infrastructure serving nothing. Wire Shade of News onto the DD-024 pool (12 groups, 42 sources, real body capture) instead of its old cross-repo HZ dependency, and fix what actually starves the brief — JR's felt-review said it "reads a lot lighter than expected," and the kickoff's own pre-analysis (Finding A) found the real cause was a `[:1200]` body-slice bug, not the digest token cap the original DD card blamed.
+
+### What shipped
+
+**Part A — the wiring and the meat:**
+1. **Body capture in the pool** (`pool_sources.py`): opt-in per-group `fetch_body`/`max_body_chars` registry flags, reusing `_http_get`. Enabled on the five groups Shade of News draws from (government, legal, tech-ai, tech-general, philosophy); Reddit stays off. A body-fetch failure never fails the item — and a live-testing surprise (CourtListener returns HTTP 202 with an empty body, no exception) led to treating a textless-but-technically-successful fetch the same way, named `empty_extract`.
+2. **Shade of News reads pool files, never imports the pool.** The entire HZ subprocess/venv dependency is deleted (`run_ctransit_fetch`, `read_fresh_inbox`, `_slugify`, `load_feed_registry`, all `HZ_*` constants). New `read_pool_items()` reads `research/data/pool/<source_id>/<date>.json` directly, with a 6h freshness gate; `load_pool_sources()` reads `registry.toml` via `tomllib` (stdlib) for group/name lookup, never importing `pool_sources.py` (which needs `httpx`).
+3. **The actual starvation fix**: the old `body_excerpt[:1200]` slice is gone (bodies are already bounded upstream by the pool's `max_body_chars`); `DIGEST_TOKEN_CAP` 9K→12K, `OUTPUT_TOKEN_CAP` 2500→4K. Measured live: 5,155→10,555 chars reaching the model (~2x), confirming the kickoff's own prediction that the slice was the real bottleneck and the cap raise alone is headroom.
+4. **`fallback_reason=` in every log line** (`auth`/`timeout`/`parse`/`pool-stale`/`no-cards`) instead of an indistinguishable `None` — `auth` only fires on positive evidence in the CLI's own error text.
+
+**Part B — the weekly cadence** (context held, so this shipped in the same session rather than being deferred):
+5. Mon-Fri: two anchor slots (AI → `tech-ai`, Legal → `legal` — unblocked by this same rewiring, v1 had no matching source at all) + one rotating slot. Saturday: OFF, nothing written. Sunday: 5-headline edition with a synthesized "Week compound" paragraph drawing on the past week's real headline titles. **Named, unsolved gap:** the format doc's rotating/Sunday-slot domains (Political/World, design, creative/lo-fi, federal-contracting week-in-review) have no matching pool source today — the rotating slot draws from whatever non-anchor pool group has real signal, labeled honestly, never mislabeled as a domain the pool can't supply.
+
+### Files touched
+
+- `pipeline/pool/pool_sources.py` — `fetch_body_text()`, `_extract_body_text()`, body capture wired into `fetch_source()`
+- `pipeline/pool/registry.toml` — `fetch_body`/`max_body_chars` on 5 groups
+- `pipeline/pool/test_pool_sources.py` — 8 new tests
+- `pipeline/news/shade_of_news.py` — full rewiring (see above); no HZ references remain (grep-confirmed)
+- `pipeline/news/shade_of_news_task.md` — de-referenced the deleted dependency, documents the new pool-freshness scheduling constraint
+- `pipeline/DECISIONS.md` — new **D-042**
+- `research/data/pool/<source_id>/2026-08-01.json` — real body-capture output across all 5 brief-eligible groups
+
+### Open follow-ups
+
+- Real pool sources for Political/World, design/brand-systems, and creative/lo-fi domains, if Part B's rotating slot is meant to match the format doc literally rather than "whatever's available."
+- CourtListener's body capture is structurally near-useless under the naive strip-tags extractor (SPA shell) — a headless-rendering project, not a tuning pass, if richer content is wanted from that source specifically.
+- No pytest suite exists for `shade_of_news.py` itself (matches v1's precedent — verification here has always been live-run based).
+
+### What's brittle / assumptions
+
+- **The pool's own scheduled run and Shade of News's scheduled run now have a real ordering dependency** that didn't exist before: the pool must complete within its 6h freshness window before Shade of News fires, or the brief ships with `fallback_reason=pool-stale` for that day.
+- **I overwrote today's real production brief during verification** (the scheduled task had already run this morning with the old code before this session started; the vault has no git/OneDrive history to recover from). Disclosed to JR mid-session; JR's call was to keep the new content and continue. A feedback memory (`feedback_verification_dates.md`) now flags this for future sessions — check existing file content before `--force`-testing against a real dated file.
+
+### Hand-off note to the next instance
+
+DD-042 Phase 2b closes the loop DD-024 was built to prove: Shade of News is now a real, non-docked consumer reading the pool's files exactly the way ALL_HEALTH (the docked consumer) will. If a future session wants Part B's rotating slot to actually mean "Political/World" or "Design" rather than "whatever's available," that's a new pool-sources decision for JR, not a code fix here — the gap is named in a large comment block right above `ANCHOR_AI_GROUP` in `shade_of_news.py`.
+
+---
+
+## 2026-08-01 · DD-024 Phase 3b — guard scope (repairs Phase 3's over-refusal, not a redo)
+
+**Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-024-CBuild-phase3b-guard-scope.md`
+**Operator:** JR
+**Branch:** `main` (no commit made this session — THE ROTATION: forge returns uncommitted, JR is sole committer)
+**Final commit on main:** unchanged from session start; this session's files are untracked/uncommitted
+**Deploy target:** n/a (pipeline plumbing)
+
+### What the human was trying to do
+
+Phase 3 shipped one privacy guard shared by both Class C call shapes (`--query` and `--archive`). The desk found it over-rejected real URLs after acceptance: hyphenated path slugs are word-boundary-separated, so `https://www.nih.gov/about-nih/who-we-are` and `https://www.si.edu/spotlight/my-collection` both wrongly refused — the flagship archive-a-URL mode was switched off for a URL shape that's everywhere. JR ruled: scope the guard to where caller-supplied data actually lands (the query string / fragment), not the publisher-authored path. Plus two smaller repairs: a bare "I" over-firing on legal enumerators ("Title I of the ADA"), and pinning the Class A/C registry-exclusion invariant with a real test instead of a one-off live proof from a closed session.
+
+### What shipped
+
+1. **Split the guard in two** (`pipeline/pool/pool_lookup.py`): `guard_query` (`--query` only, unchanged behavior on real personalised health questions) and new `guard_archive_url` (`--archive` only) — accepts host+path unconditionally, rejects a non-http(s) scheme, embedded userinfo (`user:pass@host`), or a first-person token in the URL-decoded query string/fragment. `run_archive_mode` now calls the new guard; `run_lookup` unchanged.
+2. **Fixed the natural-language token list**: bare "I" is exempted only when immediately preceded by an enumerating noun (`title|section|part|chapter|article|phase|type|class|war|volume|book|appendix|schedule|exhibit`, case-insensitive) — "Title I" accepts, "I have a headache" still rejects. Confirmed "us" stays excluded (documented in a code comment per JR's ruling, so nobody re-adds it). Proper-noun over-rejection ("the Our Common Agenda UN report") is left as-is by design — no semantic classifier — with a new `hint` field on every structured refusal telling the caller how to route around it.
+3. **Caught a real bug while verifying the credential check**: a `credential_in_url` rejection's `offending_token` was already redacted per spec, but the payload's own `query` field was still echoing the raw `user:pass@host` URL straight back out. Fixed with `_redact_url_credentials()`; a test now asserts the literal credential never appears anywhere in the returned payload or the log file.
+4. **Pinned the Class A/C exclusion invariant** in `test_pool_sources.py` — 5 new tests against the REAL `registry.toml`, not a fixture, covering all four entry paths (default, `--all`, `--group lookup`, `--source archive-org`) plus a test that no `[[group]]` block is ever declared with `id == "lookup"`, with a full-reasoning assertion message.
+5. **Mutation-tested every reject branch individually** — `guard_query`'s one branch and `guard_archive_url`'s three (scheme, userinfo, query-string/fragment) — each disabled live, `pytest` run, confirmed the expected tests fail, reverted, confirmed 37/37 green again.
+6. **Live re-verification**: `--archive https://www.nih.gov/about-nih/who-we-are` — the exact URL this packet exists for — now returns a real Wayback snapshot instead of a refusal, read back off disk.
+
+### Files touched
+
+- `pipeline/pool/pool_lookup.py` — guard split, enumerator exemption, `hint` field, credential redaction fix
+- `pipeline/pool/test_pool_lookup.py` — 12 new tests (24 total)
+- `pipeline/pool/test_pool_sources.py` — 5 new tests (13 total)
+- `research/data/pool/lookup/archive-org/https-www-nih-gov-about-nih-who-we-are.json` — new, live verification
+- **Not touched:** `pipeline/pool/pool_sources.py`'s run logic (tests only added against it), `pipeline/pool/registry.toml`, everything else accepted in Phase 3
+
+### Open follow-ups
+
+- `guard_archive_url`'s query-string scan shares `_scan_personal_pronoun` with `guard_query` (so the enumerator exemption applies there too) but has no dedicated test for that specific overlap (e.g. `?section=I`) — a gap, not a defect, and not required by this packet's scope.
+- DD-042 Phase 2b wiring — carried again, unchanged, fourth packet running.
+
+### What's brittle / assumptions
+
+- The scheme and userinfo checks in `guard_archive_url` are scoped exactly to what this packet named. A new URL-shaped privacy risk showing up later (e.g. IP-literal hosts, other schemes) is a new ruling to seek, not something to fold in quietly.
+
+### Hand-off note to the next instance
+
+DD-024's Class C guard now treats the path as publisher-authored (always accepted) and the query string/fragment as caller-supplied (scanned). If a future consumer reports the guard still rejecting a legitimate `--archive` URL, check first whether the personal-sounding word is in the query string (correctly rejected) or the path (should be accepted) before assuming a new bug — this is precisely the distinction Phase 3b drew.
+
+---
+
+## 2026-08-01 · DD-024 Phase 3 — Class C (LOOKUP): archive.org + MedlinePlus, the privacy guard
+
+**Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-024-CBuild-phase3.md`
+**Operator:** JR
+**Branch:** `main` (no commit made this session — THE ROTATION: forge returns uncommitted, JR is sole committer)
+**Final commit on main:** unchanged from session start; this session's files are untracked/uncommitted
+**Deploy target:** n/a (pipeline plumbing)
+
+### What the human was trying to do
+
+Complete DD-024's third and final class. Class A (Phases 1-2) answers "what is new since I last asked"; Class C answers "answer this specific question" — on demand, one call, an answer with a citation, deliberately NOT bent into Class A's fetch-all/daily-file shape. The acceptance criterion this phase was graded on: a privacy guard that rejects a personalised health query BEFORE any network call, because JR ruled 2026-07-26 that the doctrine applies to the query itself, not just the answer.
+
+### What shipped
+
+1. **`pipeline/pool/pool_lookup.py`** (new) — two lookup providers, two call shapes:
+   - `archive-org`: SEARCH mode (`advancedsearch.php`, full-text query → answer + citation) and ARCHIVE-A-URL mode (`wayback/available` — the flagship: a permanent Wayback snapshot for any URL, or an honest "none exists," never an invented one).
+   - `medlineplus`: NIH health-topic lookup (`wsearch.nlm.nih.gov`), the ruled WebMD replacement — title, summary, and the canonical MedlinePlus URL as citation.
+   - `archived_url` best-effort auto-enrichment: any non-archive.org citation gets its own URL checked against the Availability API, hardening the citation the same way DD-041's provenance contract wants.
+2. **The privacy guard** (`guard_query`) — rejects a query carrying a first-person pronoun/possessive (`I, me, my, mine, we, our`, case-insensitive, word-boundary matched) before any network call. A rejection is a structured refusal (offending token named, logged), not an error.
+3. **`pipeline/pool/registry.toml`** — +2 sources, `class = "lookup"`, `group = "lookup"` (a placeholder naming no real `[[group]]` block, so Class A's `run_pool()`/`--status` scoping — unmodified — never picks these up). 42 sources total now.
+4. **`pipeline/pool/test_pool_lookup.py`** (new) — 12 tests, all green: the accept/reject guard pairs, rejection-never-calls-network, honest-absence paths for both providers, archive-org's own citations not being re-archived, and an in-suite mutation-test proof (`test_guard_rejects_personalised_query_is_mutation_tested`).
+5. **The mutation test, twice over**: the permanent in-suite version above, plus a literal source-level mutation this session — commented out the guard's reject branch, ran `pytest`, watched 6 tests fail, reverted, confirmed 20/20 green again.
+6. **CLI**: `pool_lookup.py --provider <id> --query "..." --purpose "..."` plus `--archive <url>` for the availability mode. `--purpose` is required and logged on every call, including rejections.
+
+### Files touched
+
+- `pipeline/pool/pool_lookup.py` — new
+- `pipeline/pool/registry.toml` — +2 lookup sources (archive-org, medlineplus)
+- `pipeline/pool/test_pool_lookup.py` — new, 12 tests
+- `research/data/pool/lookup/medlineplus/*.json`, `research/data/pool/lookup/archive-org/*.json` — live verification output, read back off disk
+- **Not touched:** `pipeline/pool/pool_sources.py`, `pipeline/news/shade_of_news.py`, `pipeline/legal/export_manifests.py` (read-only, for provenance field shape)
+
+### Open follow-ups
+
+- **Class B (podcasts)** — still blocked only on JR's 7 signature-episode pins; should be a pure config add once those land.
+- **DD-042 Phase 2b wiring** onto the pool — still its own separate packet, unchanged.
+- **Only 2 lookup providers exist** (archive-org, medlineplus); PubMed and openFDA remain available Class-C candidates if a future question needs literature or drug/device data — additive under the same `LOOKUP_PROVIDERS` dispatch shape, not a rewrite.
+
+### What's brittle / assumptions
+
+- MedlinePlus's search rewards keyword terms over full natural-language questions — the DD's own example query returned 0 results live; the keyword form found the exact topic. Not a bug, but worth knowing for any future caller composing queries.
+- archive.org's `advancedsearch.php` can return list-valued `title`/`description` fields for some records (Solr multi-valued fields) — defensively normalized, not observed to actually fire this session.
+
+### Hand-off note to the next instance
+
+DD-024 is now complete across all three classes as scoped for this cycle (Class A at scale, Class B blocked only on JR's pins, Class C shipped). The registry is genuinely one file for all three classes now — Class A and Class C sources coexist there without either's run flow bleeding into the other, proven by `--group lookup` returning `0/0` and the full 20-test suite passing clean. If Class B turns out to need real code once the podcast pins land, that's the signal worth flagging loudest — it would mean the registry shape didn't generalise a third time.
+
+---
+
 ## 2026-08-01 · DD-024 Phase 2 — Class A at scale (JR's rosters + real groups + the live predictability proof)
 
 **Instance:** C-Build (Claude Code, Sonnet) — forged per the Dispatch Decree, kickoff `C Roles/Strategies/kickoffs/DD-024-CBuild-phase2.md`

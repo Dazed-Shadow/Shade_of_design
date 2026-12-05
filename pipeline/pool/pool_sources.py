@@ -43,6 +43,7 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -78,6 +79,7 @@ from cos_portal import secrets_file  # noqa: E402
 
 DEFAULT_USER_AGENT = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
 DEFAULT_MAX_ITEMS = 5
+DEFAULT_MAX_BODY_CHARS = 3_000
 FETCH_TIMEOUT_S = 30
 STATUS_TIMEOUT_S = 10
 
@@ -313,15 +315,76 @@ def fetch_api(source: dict, limit: int, user_agent: str) -> list[dict]:
     return API_PARSERS[sid](data, limit)
 
 
-def fetch_source(source: dict, group: dict, limit: int) -> list[dict]:
-    """The dispatcher: exactly one branch per fetch kind, never per outlet."""
+# ---------------------------------------------------------------------------
+# Body capture -- DD-042 Phase 2b, opt-in per group (registry `fetch_body`).
+# Reuses _http_get, the same 429 backoff and status-specific reasons as
+# every other call in this module -- a second fetcher would be the
+# third one written for this codebase, and the first two are a
+# cautionary tale (see the Phase-2 Ack).
+# ---------------------------------------------------------------------------
+
+_SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+_BODY_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _extract_body_text(html_text: str, max_chars: int) -> str:
+    text = _SCRIPT_STYLE_RE.sub(" ", html_text)
+    text = _BODY_TAG_RE.sub(" ", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:max_chars]
+
+
+def fetch_body_text(url: str, user_agent: str, max_chars: int) -> tuple[str, str | None]:
+    """Fetches an item's own article page and returns (body, failure_reason).
+    failure_reason is None only when body is non-empty -- a 2xx response
+    that strips down to zero extractable text (observed live: CourtListener
+    opinion pages return HTTP 202 with an empty body, no exception at all)
+    is just as much a "no meat" outcome as a network failure, and is named
+    the same way (`empty_extract`) rather than left as a silent, signal-free
+    empty string. A failure here must NEVER raise -- the caller keeps the
+    item with an empty body and names the reason in the log line, same
+    predictability doctrine as a dead feed."""
+    try:
+        resp = _http_get(url, headers={"User-Agent": user_agent}, timeout=FETCH_TIMEOUT_S)
+    except Exception as exc:
+        return "", _classify_error(exc)
+    text = _extract_body_text(resp.text, max_chars)
+    if not text:
+        return "", "empty_extract"
+    return text, None
+
+
+def fetch_source(source: dict, group: dict, limit: int, log_path: Path = LOG_PATH) -> list[dict]:
+    """The dispatcher: exactly one branch per fetch kind, never per outlet.
+
+    DD-042 Phase 2b: if the group opts in (`fetch_body = true`), each
+    returned item's own URL is additionally fetched and stored as `body`
+    -- see fetch_body_text() below. Default OFF; a body-fetch failure
+    never fails the item (same doctrine as a dead feed -- the trace is
+    the product working)."""
     user_agent = group.get("user_agent", DEFAULT_USER_AGENT)
     kind = source["kind"]
     if kind == "rss":
-        return fetch_rss(source["endpoint"], user_agent, limit)
-    if kind == "api":
-        return fetch_api(source, limit, user_agent)
-    raise RuntimeError(f"Unknown fetch kind: {kind}")
+        items = fetch_rss(source["endpoint"], user_agent, limit)
+    elif kind == "api":
+        items = fetch_api(source, limit, user_agent)
+    else:
+        raise RuntimeError(f"Unknown fetch kind: {kind}")
+
+    if group.get("fetch_body"):
+        max_body_chars = group.get("max_body_chars", DEFAULT_MAX_BODY_CHARS)
+        for item in items:
+            body, reason = fetch_body_text(item["url"], user_agent, max_body_chars)
+            item["body"] = body
+            if reason:
+                ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                _append_log(
+                    f"[POOL] {ts} BODY_FETCH_FAILED source={source['id']} url={item['url']} reason={reason}",
+                    log_path,
+                )
+
+    return items
 
 
 # ---------------------------------------------------------------------------
@@ -467,7 +530,7 @@ def run_pool(
             continue
 
         try:
-            items = fetch_source(source, group, max_items)
+            items = fetch_source(source, group, max_items, log_path)
         except Exception as exc:
             reason = _classify_error(exc)
             missing.append((sid, reason))
