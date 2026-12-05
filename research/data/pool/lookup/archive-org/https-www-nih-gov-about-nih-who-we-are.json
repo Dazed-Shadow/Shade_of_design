@@ -1,0 +1,13 @@
+{
+  "provider": "archive-org",
+  "query": "https://www.nih.gov/about-nih/who-we-are",
+  "purpose": "phase3b-final-verification",
+  "found": true,
+  "answer": "Archived snapshot found.",
+  "citation": {
+    "url": "https://www.nih.gov/about-nih/who-we-are",
+    "title": null
+  },
+  "archived_url": "http://web.archive.org/web/20250601055312/https://www.nih.gov/about-nih/who-we-are",
+  "fetched_utc": "2026-08-01T20:01:33Z"
+}

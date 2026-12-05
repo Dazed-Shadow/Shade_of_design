@@ -1,0 +1,42 @@
+{
+  "source_id": "daily-nous",
+  "fetched_utc": "2026-08-18T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "Two Argument Mapping Tools (guest post)",
+      "url": "https://dailynous.com/2026/08/17/two-argument-mapping-tools-guest-post/",
+      "published": "Mon, 17 Aug 2026 14:39:49 +0000",
+      "summary": "&#8220;Reading philosophy is valuable, but students can struggle to keep track of the reasoning. That’s why displaying the map of a philosophical argument can make the subject so much more accessible&#8212;especially to students new to the discipline.&#8221; Many philosophy instructors find argument-mapping an effective way of teaching reasoning. If you&#8217;re interested in learning more about it, and trying out some software that you and students can use to map arguments, read the following g",
+      "body": ""
+    },
+    {
+      "title": "Site Attacked (?)",
+      "url": "https://dailynous.com/2026/08/16/site-attacked/",
+      "published": "Mon, 17 Aug 2026 02:18:01 +0000",
+      "summary": "Over the past day or so, you may have noticed that Daily Nous was down quite a bit, and sluggish when you could access it. It turn out there were over 127 million requests (web communications) initiated with Daily Nous over the past 24 hours or so. That is 135 times the normal amount. According to my IT guy, the best explanation for this is that there was a DDOS attack on Daily Nous. Why? Why now? I have no idea. It took a little while to diagnose and address the issue. In the course of doing so",
+      "body": ""
+    },
+    {
+      "title": "David Charles (1947-2026)",
+      "url": "https://dailynous.com/2026/08/14/david-charles-1947-2026/",
+      "published": "Fri, 14 Aug 2026 13:10:35 +0000",
+      "summary": "David Charles, professor emeritus of philosophy at Yale University, has died. Professor Charles was well-known for his work in ancient philosophy, and especially on Aristotle. He is the author of The Undivided Self (2021), Aristotle on Meaning and Essence (2000), Aristotle’s Philosophy of Action (1984), among other works, which you can learn more about here. Professor Charles joined the faculty at Yale in 2014. Before that, he was at the University of Oxford. After retiring from Yale he was a vi",
+      "body": ""
+    },
+    {
+      "title": "Philosophy Journal Publishes Largely AI-Authored Article — On Purpose (guest post) (updated)",
+      "url": "https://dailynous.com/2026/08/13/philosophy-journal-publishes-largely-ai-authored-article-on-purpose-guest-post/",
+      "published": "Thu, 13 Aug 2026 12:07:17 +0000",
+      "summary": "Philosophy &#38; Public Affairs recently&#8212;and knowingly&#8212;published an article written mostly by Claude, Anthropic&#8217;s LLM. The article&#8217;s thesis was supplied by Simon Goldstein, associate professor of philosophy at the University of Hong Kong, who, he says, &#8220;worked with Claude the way a heavy-handed supervisor writes with a PhD student in some fields.&#8221; Professor Goldstein edited some of Claude&#8217;s writing, focused the topic, developed some of the article&#8217;",
+      "body": ""
+    },
+    {
+      "title": "Universities Experiment with Hidden Grades",
+      "url": "https://dailynous.com/2026/08/12/universities-experiments-with-hidden-grades/",
+      "published": "Wed, 12 Aug 2026 12:39:30 +0000",
+      "summary": "The University of Michigan&#8217;s College of Literature, Science and the Arts is trying out something new this coming term: a dual grading system in which professors give students ordinary letter grades based on the quality of their work, but what shows up on the student&#8217;s transcript is either a &#8220;pass&#8221; or &#8220;no credit&#8221;. The initiative applies just to first-semester students. The idea, it seems, is to bring about the benefits of both graded and ungraded systems, witho",
+      "body": ""
+    }
+  ]
+}

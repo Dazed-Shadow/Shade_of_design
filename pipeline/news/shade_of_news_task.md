@@ -11,14 +11,25 @@ exact same command:
 python pipeline/news/shade_of_news.py
 ```
 
-There is no second code path. `shade_of_news.py` shells out once to
-C-Transit's real fetcher (`scripts/transit_fetch_feeds.py` in the HZ
-project), assembles the digest, invokes headless `claude -p` for
-synthesis (falling back to a deterministic headline-only brief on any
-synthesis failure), writes one file to `Diary Reports/`, appends one line
-to `pipeline/news/shade_of_news.log`, and never touches git. Idempotent
+There is no second code path. `shade_of_news.py` reads the DD-024 pool's
+own output files off disk (`research/data/pool/<source_id>/<date>.json`,
+one file per source per day, written separately by
+`pipeline/pool/pool_sources.py`'s own scheduled run) -- it never shells
+out to another repo and never makes a network call itself. It assembles
+the digest, invokes headless `claude -p` for synthesis (falling back to
+a deterministic headline-only brief on any synthesis failure), writes
+one file to `Diary Reports/`, appends one line to
+`pipeline/news/shade_of_news.log`, and never touches git. Idempotent
 per day: if today's brief already exists, the run logs "skipped" and
-exits 0 without re-fetching.
+exits 0 without re-reading.
+
+**This script's own freshness requirement:** it only counts a pool
+source's file as data for today if it exists AND its `fetched_utc` is
+within 6 hours of now -- so the pool's own scheduled run (see
+`pipeline/pool/pool_sources.py`) needs to have run for today BEFORE this
+task fires, or the brief ships with `fallback_reason=pool-stale` (still
+a real brief, per DD-014's law -- just an empty Outside section that
+day). Schedule the pool's own run early enough to clear that window.
 
 ## Create (run once, JR's hand)
 
@@ -51,8 +62,8 @@ the schtasks CLI cannot set that flag, GUI only.
 - `/tr` -- the exact command: absolute path to `python.exe` (this
   machine's real interpreter, not the WindowsApps alias stub -- verified
   directly runnable), absolute path to `shade_of_news.py`. The script
-  resolves the vault root, Central Hub root, and the cross-project HZ
-  path from `Path(__file__).resolve()`, not from the current working
+  resolves the vault root, Central Hub root, and the pool's registry/data
+  paths from `Path(__file__).resolve()`, not from the current working
   directory, so the task's working directory does not matter.
 - `/sc daily /st 08:30` -- once a day, **8:30 AM local**, 15 minutes
   after SYNC SR's 08:15 slot so the Inside section reads freshly-synced
@@ -79,9 +90,10 @@ schtasks /run /tn "SHADE OF NEWS"
 Then check `pipeline/news/shade_of_news.log` for a new line, confirm
 `Diary Reports/shade-of-news-<today>.md` exists with real headlines (not
 placeholders), and confirm `git status` in `Terminal/Central Hub/` shows
-no staged or committed changes -- the run only touches the working tree
-(plus the separate HZ project's `research/data/inbox/`, C-Transit's own
-normal output location).
+no staged or committed changes -- the run only reads
+`research/data/pool/` (written by the pool's own separate scheduled run)
+and writes to the vault's `Diary Reports/`; it never touches this repo's
+tracked working tree.
 
 ## Silent-skip-when-off
 
@@ -96,15 +108,16 @@ pre-decision 1's one-entry-point rule (no forked behavior).
 
 ## Notes
 
-- **Cross-project dependency:** the fetch step shells out to
-  `HZ_ROOT/backend/.venv/Scripts/python.exe` running
-  `HZ_ROOT/scripts/transit_fetch_feeds.py` (`HZ_ROOT` is hardcoded in
-  `shade_of_news.py` as `C:\Users\theri\OneDrive\Terminal\MR_C\GIT PROJS\HZ`).
-  `shade_of_news.py` itself stays stdlib-only and runs under the same
-  system Python as SYNC SR; feedparser/httpx/beautifulsoup4 only need to
-  exist in the HZ venv. If the HZ project ever moves, update `HZ_ROOT` in
-  `shade_of_news.py` (single constant, same maintenance pattern as SYNC
-  SR's python.exe path note).
+- **No cross-project dependency (DD-024 Phase 2b rewiring).** `shade_of_news.py`
+  reads `research/data/pool/<source_id>/<date>.json` off disk and never
+  imports `pipeline/pool/pool_sources.py` (which needs `httpx`, a
+  third-party dependency system Python running this task does not have).
+  It reads `pipeline/pool/registry.toml` directly via `tomllib` (stdlib)
+  to learn each source's group. This script stays 100% stdlib-only --
+  verified each rewiring session by running it under a fresh venv with no
+  `httpx` installed. **The pool's own scheduled run is a separate task**
+  (see `pipeline/pool/` docs) and must run before this one fires, or the
+  brief ships with `fallback_reason=pool-stale` for that day.
 - **Synthesis depends on live Claude Code CLI auth.** `claude -p` runs
   under whatever account is logged into Claude Code on this machine. If
   that session's OAuth is stale/revoked when Task Scheduler fires (a real

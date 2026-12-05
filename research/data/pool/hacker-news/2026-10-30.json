@@ -1,0 +1,42 @@
+{
+  "source_id": "hacker-news",
+  "fetched_utc": "2026-10-30T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "elect.horse",
+      "url": "https://elect.horse/",
+      "published": "Fri, 30 Oct 2026 09:14:34 +0000",
+      "summary": "Comments",
+      "body": "elect.horse · the daily gerrymandering puzzle elect.horse is a daily gerrymandering puzzle: the horse is losing the popular vote to the cow, the donkey and the goat, and you draw equal districts on a hex map so it wins the most seats anyway. It needs JavaScript to play."
+    },
+    {
+      "title": "Binance-hacker-1029 – $5.6B stolen from Binance",
+      "url": "https://arkm.com/explorer/entity/21a94755-f604-45e5-9501-6542e23005e8",
+      "published": "Thu, 29 Oct 2026 21:38:59 +0000",
+      "summary": "Comments",
+      "body": ""
+    },
+    {
+      "title": "Backdoors in official Claude Code extensions",
+      "url": "https://cyberplace.social/@GossiTheDog/117528831681803563",
+      "published": "Fri, 30 Oct 2026 11:05:53 +0000",
+      "summary": "Comments",
+      "body": "Kevin Beaumont: \"Anthropic got compromised. Their Claude Code ex…\" - Cyberplace To use the Mastodon web application, please enable JavaScript. Alternatively, try one of the native apps for Mastodon for your platform."
+    },
+    {
+      "title": "We're releasing the weights of Mistral Large 4",
+      "url": "https://mistral.ai/news/mistral-large-4-oss/",
+      "published": "Thu, 29 Oct 2026 14:13:21 +0000",
+      "summary": "Comments",
+      "body": "Mistral Large 4 (Le Chonk) is now open weight | Mistral Get in touch Menu Research Sovereign AI Cloud Customers Company Get in touch Login Why Sovereign AI Products Method Sovereign AI in practice Inference Compute Energy & utilities Manufacturing Financial services Public sector Cybersecurity All customers Blog Docs About us Careers Research Sovereign AI Cloud Customers Company Why Sovereign AI Products Method Sovereign AI in practice Inference Compute Energy & utilities Manufacturing Financial services Public sector Cybersecurity All customers Blog Docs About us Careers Get in touch --> Login Studio Vibe Mistral Large 4 (Le Chonk) Built for Coders, Trusted by Defenders. Mistral Large 4 (Le Chonk) Built for Coders, Trusted by Defenders. Back to Blog Share this post Copy url to clipboard Copied Thinking Summary Mistral released Mistral Large 4 (Le Chonk), a 1-trillion-parameter multimodal model, now available with improved coding, cybersecurity, and reasoning efficiency. It leads open-weight benchmarks in coding and defensive security while offering three reasoning modes for cost-performance balance. Fully open-weight and European-trained, it empowers sovereign AI with customizable, self-hosted deployment options. We release the weights of Le Chonk, advancing the frontier of open models in agentic coding and cybersecurity. Earlier this month, we released Mistral Large 4 (Le Chonk), our flagship 1-trillion-parameter, natively multimodal model, in public preview. The response to the preview has exceeded our expectations, and we're grateful to our developer community, early-access customers, and partners for their support, collaboration, and feedback. Since then, we've put that feedback to work while continuing to scale reinforcement learning, driving massive improvements in coding and defensive cybersecurity . Gains continue to accelerate, with no signs of saturation. Today, we're releasing the weights of this improved Mistral Large 4. The new model also features substantial gains in reasoning efficiency that give developers greater performance while lowering inference costs. Mistral Large 4 ranks as the best open-weight model for coding and among the world's most capable open models overall. Trained from scratch on European infrastructure with clear lineage from inception to release, it gives organizations a trusted foundation for Sovereign AI Mistral is defining the sovereign AI category and leading the open frontier. We're committed to building the world's most capable models and releasing them openly, giving developers, enterprises, and institutions the power to own, customize, and control their AI. Built for the Builders. Mistral Large 4 entered public preview with strong results across leading coding benchmarks. Just three weeks of additional reinforcement learning have since propelled it to the forefront of open-weight coding, taking the lead on FrontierCode and Terminal-Bench while matching the best open-weight models on the Artificial Anal"
+    },
+    {
+      "title": "How Do You Take a Picture of a Black Hole?",
+      "url": "https://www.quantamagazine.org/how-do-you-take-a-picture-of-a-black-hole-20261029/",
+      "published": "Fri, 30 Oct 2026 09:49:02 +0000",
+      "summary": "Comments",
+      "body": "How Do You Take a Picture of a Black Hole? | Quanta Magazine Quanta Homepage Physics Mathematics Biology Computer Science Topics Archive Special Issues Podcasts Videos Qualia Essays Multimedia Q&As Explainers About Quanta Search Search for: Search Search Newsletter Get the latest news delivered to your inbox. Email Subscribe Follow Quanta Facebook Youtube Instagram RSS Newsletter An editorially independent publication supported by the Simons Foundation. Quanta Homepage Physics Mathematics Biology Computer Science Topics Archive Saved articles Saved Articles Create a reading list by clicking the Read Later icon next to the articles you wish to save. See all saved articles Login Log out Change password Search Type search term(s) and press enter What are you looking for? Search Popular Searches Mathematics Physics Black Holes Evolution Home How Do You Take a Picture of a Black Hole? Comment Save Article Read Later Share Facebook Copied! Copy link Email Pocket Reddit Ycombinator Comment Comments Save Article Read Later Read Later The Joy of Why How Do You Take a Picture of a Black Hole? By Janna Levin and Steven Strogatz October 29, 2026 Astrophysicist Shep Doeleman explains how capturing the first image of a black hole required a telescope the size of the world, and why the next goal is to create a movie. Comment Save Article Read Later Add as Preferred Source (opens in a new tab) i Click to tell Google to prioritize Quanta and see more of the best coverage of science and math in your search and AI results. Chanelle Nibbelink for Quanta Magazine Introduction Authors Janna Levin Contributing Columnist Steven Strogatz Podcast Host October 29, 2026 View PDF/Print Mode astronomy astrophysics black holes cosmology galaxies telescopes The Joy of Why All topics Black holes are one of the universe’s most exotic and elusive objects. When nothing, not even light, can escape their powerful gravitational grasp, taking a picture of one seems unimaginable. But an image of a black hole, or more accurately its shadow, could offer insights that theory alone may not provide when testing predictions. So how can it be done? Harvard astrophysicist Shep Doeleman and a team of 250 researchers achieved this extraordinary feat by linking a group of radio telescopes around the world. This network, called the Event Horizon Telescope, produced the first image of a supermassive black hole in the galaxy M87, around 55 million light-years away, and the first image of the black hole at the heart of our galaxy. In this episode, Doeleman tells co-host Janna Levin how he turned the Earth into a telescope capable of seeing a black hole, the incredible level of science and collaboration that was required to achieve this, how the images have furthered our understanding of these exotic objects, and how movies of black holes may be possible by the early 2030s. Listen on Apple Podcasts , Spotify , TuneIn or your favorite podcasting app, or you can stream it from Quanta . All episodes Your "
+    }
+  ]
+}

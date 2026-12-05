@@ -15,3 +15,5 @@ __pycache__/
 pipeline/legal/sync_sr.log
 pipeline/news/shade_of_news.log
 pipeline/pool/pool.log
+# dated hand backups (e.g. queries.toml.bak-2026-08-30) stay local
+*.bak-*

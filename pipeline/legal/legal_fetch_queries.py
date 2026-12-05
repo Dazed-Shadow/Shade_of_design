@@ -50,6 +50,7 @@ except ImportError:
 
 # Reuse token loader from DD-021 parked artifact -- do NOT refactor or duplicate
 from legal_fetch import load_courtlistener_token  # noqa: E402 (same-directory import)
+from cos_portal import secrets_file  # noqa: E402 (same-directory import)
 
 _SEARCH_URL = "https://www.courtlistener.com/api/rest/v4/search/"
 _COURTLISTENER_BASE = "https://www.courtlistener.com"
@@ -873,8 +874,9 @@ def main() -> None:
         sys.exit(1)
 
     # Load CourtListener token
-    secrets_path = _VAULT_ROOT / "secrets" / "keys.txt"
+    # Two-machine setup: secrets live in the COS Drive portal (see cos_portal.py)
     try:
+        secrets_path = secrets_file("keys.txt")
         cl_token = load_courtlistener_token(secrets_path)
     except Exception as exc:
         print(f"[FATAL] CourtListener token load failed: {exc}", file=sys.stderr)

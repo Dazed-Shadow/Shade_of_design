@@ -71,7 +71,7 @@ def _write_registry(tmp_path: Path, enabled: bool) -> Path:
     return path
 
 
-def _fake_fetch_source(source: dict, group: dict, limit: int) -> list[dict]:
+def _fake_fetch_source(source: dict, group: dict, limit: int, log_path: Path | None = None) -> list[dict]:
     return [{
         "title": f"headline for {source['id']}",
         "url": f"https://example.invalid/{source['id']}/1",
@@ -123,10 +123,10 @@ def test_enabled_source_is_not_named_missing(tmp_path, monkeypatch):
 
 
 def test_empty_fetch_is_named_missing_not_silent_success(tmp_path, monkeypatch):
-    def _empty_for_toggled(source: dict, group: dict, limit: int) -> list[dict]:
+    def _empty_for_toggled(source: dict, group: dict, limit: int, log_path: Path | None = None) -> list[dict]:
         if source["id"] == "toggled":
             return []
-        return _fake_fetch_source(source, group, limit)
+        return _fake_fetch_source(source, group, limit, log_path)
 
     monkeypatch.setattr(ps, "fetch_source", _empty_for_toggled)
     registry_path = _write_registry(tmp_path, enabled=True)
@@ -139,10 +139,10 @@ def test_empty_fetch_is_named_missing_not_silent_success(tmp_path, monkeypatch):
 
 
 def test_fetch_error_is_named_missing_with_machine_readable_reason(tmp_path, monkeypatch):
-    def _raise_for_toggled(source: dict, group: dict, limit: int) -> list[dict]:
+    def _raise_for_toggled(source: dict, group: dict, limit: int, log_path: Path | None = None) -> list[dict]:
         if source["id"] == "toggled":
             raise TimeoutError("simulated fetch timeout")
-        return _fake_fetch_source(source, group, limit)
+        return _fake_fetch_source(source, group, limit, log_path)
 
     monkeypatch.setattr(ps, "fetch_source", _raise_for_toggled)
     registry_path = _write_registry(tmp_path, enabled=True)
@@ -303,3 +303,201 @@ def test_explicit_group_filter_bypasses_cadence_gate(tmp_path, monkeypatch):
     )
 
     assert result["ok"] == [f"{not_due_weekly}-source"]
+
+
+# ---------------------------------------------------------------------------
+# Phase 3b -- pin the Class A / Class C exclusion invariant with a test.
+# Phase 3's Ack proved "--group lookup returns 0/0 sources" LIVE, in a
+# session that is now over. The invariant -- "lookup is never a declared
+# [[group]]" -- is held by ABSENCE, and absence is exactly what a future
+# edit quietly fills (e.g. someone giving the lookup sources a shared
+# user_agent would naturally reach for `[[group]] id = "lookup"`, which
+# would silently enroll archive.org's advancedsearch.php in the daily
+# feed run). These tests run against the REAL registry.toml -- the
+# invariant under test is a property of the shared production file, not
+# a synthetic fixture -- with fetch_source monkeypatched so no lookup
+# source's absence here is a network artifact.
+# ---------------------------------------------------------------------------
+
+def _lookup_source_ids(registry_path: Path = ps.REGISTRY_PATH) -> set[str]:
+    _groups, sources = ps.load_registry(registry_path)
+    return {sid for sid, s in sources.items() if s.get("class") == "lookup"}
+
+
+def test_lookup_sources_excluded_from_default_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "fetch_source", _fake_fetch_source)
+    lookup_ids = _lookup_source_ids()
+    assert lookup_ids, "sanity: the real registry should have Class C lookup sources"
+
+    result = ps.run_pool(
+        run_date="2026-08-01",
+        registry_path=ps.REGISTRY_PATH,
+        state_path=tmp_path / "state.json",
+        log_path=tmp_path / "pool.log",
+        data_dir=tmp_path / "pool_data",
+    )
+
+    assert not (set(result["ok"]) & lookup_ids)
+    assert not (set(dict(result["missing"])) & lookup_ids)
+
+
+def test_lookup_sources_excluded_from_all_flag(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "fetch_source", _fake_fetch_source)
+    lookup_ids = _lookup_source_ids()
+
+    result = ps.run_pool(
+        run_date="2026-08-01",
+        include_all=True,
+        registry_path=ps.REGISTRY_PATH,
+        state_path=tmp_path / "state.json",
+        log_path=tmp_path / "pool.log",
+        data_dir=tmp_path / "pool_data",
+    )
+
+    # --all bypasses the WEEKLY-CADENCE gate, not the group-declaration
+    # gate -- a "lookup" group filter still can't resolve to anything
+    # in_scope_groups, since no [[group]] id == "lookup" exists to be in it.
+    assert not (set(result["ok"]) & lookup_ids)
+    assert not (set(dict(result["missing"])) & lookup_ids)
+
+
+def test_lookup_sources_excluded_from_explicit_group_filter(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "fetch_source", _fake_fetch_source)
+
+    result = ps.run_pool(
+        group_filter="lookup",
+        run_date="2026-08-01",
+        registry_path=ps.REGISTRY_PATH,
+        state_path=tmp_path / "state.json",
+        log_path=tmp_path / "pool.log",
+        data_dir=tmp_path / "pool_data",
+    )
+
+    assert result["ok"] == []
+    assert result["missing"] == []
+
+
+def test_lookup_source_excluded_from_explicit_source_filter(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "fetch_source", _fake_fetch_source)
+    lookup_ids = _lookup_source_ids()
+    assert "archive-org" in lookup_ids  # sanity
+
+    result = ps.run_pool(
+        source_filter="archive-org",
+        run_date="2026-08-01",
+        registry_path=ps.REGISTRY_PATH,
+        state_path=tmp_path / "state.json",
+        log_path=tmp_path / "pool.log",
+        data_dir=tmp_path / "pool_data",
+    )
+
+    assert result["ok"] == []
+    assert result["missing"] == []
+
+
+def test_no_group_named_lookup_is_ever_declared():
+    groups, _sources = ps.load_registry(ps.REGISTRY_PATH)
+    assert "lookup" not in groups, (
+        "A [[group]] block with id == 'lookup' must NEVER be declared in "
+        "registry.toml. Class C's lookup sources deliberately carry "
+        "group = \"lookup\" as a placeholder naming NO real group, so "
+        "run_pool()'s group-scoping (`s[\"group\"] in in_scope_groups`, "
+        "built from the declared [[group]] table) can never pick them up -- "
+        "with zero code changes to run_pool() itself. Declaring a real "
+        "'lookup' group (e.g. to give the lookup sources a shared "
+        "user_agent) would silently enroll every Class C source in Class "
+        "A's scheduled feed run: archive.org's advancedsearch.php and "
+        "MedlinePlus's wsearch endpoint would start getting hit on a daily "
+        "cadence as if they were news feeds -- exactly the regression this "
+        "test exists to catch before it ships."
+    )
+
+
+# ---------------------------------------------------------------------------
+# DD-042 Phase 2b -- body capture. Opt-in per group (`fetch_body`); a
+# body-fetch failure must never fail the item (same doctrine as a dead
+# feed -- the trace is the product working). fetch_rss/fetch_body_text
+# are monkeypatched here; no real network call.
+# ---------------------------------------------------------------------------
+
+_BODY_SOURCE = {"id": "s1", "kind": "rss", "endpoint": "https://example.invalid/feed.xml"}
+
+
+def _fake_rss_one_item(url, user_agent, limit):
+    return [{"title": "t", "url": "https://example.invalid/a", "published": "", "summary": ""}]
+
+
+def test_fetch_body_disabled_by_default_never_calls_the_fetcher(monkeypatch):
+    monkeypatch.setattr(ps, "fetch_rss", _fake_rss_one_item)
+
+    def _should_not_be_called(url, user_agent, max_chars):
+        raise AssertionError("fetch_body_text must not be called when the group has no fetch_body flag")
+
+    monkeypatch.setattr(ps, "fetch_body_text", _should_not_be_called)
+
+    items = ps.fetch_source(_BODY_SOURCE, {"user_agent": "UA/1.0"}, 5)
+
+    assert "body" not in items[0]
+
+
+def test_fetch_body_enabled_adds_body_field_and_logs_nothing_on_success(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "fetch_rss", _fake_rss_one_item)
+    monkeypatch.setattr(ps, "fetch_body_text", lambda url, user_agent, max_chars: ("full article text", None))
+    log_path = tmp_path / "pool.log"
+
+    items = ps.fetch_source(_BODY_SOURCE, {"user_agent": "UA/1.0", "fetch_body": True, "max_body_chars": 100}, 5, log_path)
+
+    assert items[0]["body"] == "full article text"
+    assert not log_path.exists()  # no failure -> nothing logged
+
+
+def test_fetch_body_failure_keeps_the_item_with_empty_body_and_logs_the_reason(tmp_path, monkeypatch):
+    monkeypatch.setattr(ps, "fetch_rss", _fake_rss_one_item)
+    monkeypatch.setattr(ps, "fetch_body_text", lambda url, user_agent, max_chars: ("", "timeout"))
+    log_path = tmp_path / "pool.log"
+
+    items = ps.fetch_source(_BODY_SOURCE, {"user_agent": "UA/1.0", "fetch_body": True}, 5, log_path)
+
+    # The item survives a body-fetch failure -- it is not dropped from the
+    # run, same predictability doctrine as a dead feed.
+    assert len(items) == 1
+    assert items[0]["body"] == ""
+    log_text = log_path.read_text(encoding="utf-8")
+    assert "BODY_FETCH_FAILED" in log_text
+    assert "source=s1" in log_text
+    assert "reason=timeout" in log_text
+
+
+def test_fetch_body_text_empty_extraction_is_reported_not_silent(monkeypatch):
+    """A 2xx response that strips down to zero text (observed live:
+    CourtListener opinion pages return HTTP 202 with an empty body) must
+    not read as a silent, signal-free success -- it is named the same way
+    a network failure would be."""
+
+    class _FakeResp:
+        text = "<html><body></body></html>"
+
+    monkeypatch.setattr(ps, "_http_get", lambda url, headers=None, params=None, timeout=None: _FakeResp())
+
+    body, reason = ps.fetch_body_text("https://example.invalid/a", "UA/1.0", 3000)
+
+    assert body == ""
+    assert reason == "empty_extract"
+
+
+def test_extract_body_text_strips_script_and_style_and_unescapes_entities():
+    html_text = (
+        "<html><head><style>.a{color:red}</style></head>"
+        "<body><script>alert(1)</script><p>Hello &amp; welcome</p></body></html>"
+    )
+    text = ps._extract_body_text(html_text, max_chars=1000)
+
+    assert "alert" not in text
+    assert "color:red" not in text
+    assert "Hello & welcome" in text
+
+
+def test_extract_body_text_caps_at_max_chars():
+    text = ps._extract_body_text("<p>" + ("a" * 5000) + "</p>", max_chars=100)
+
+    assert len(text) == 100

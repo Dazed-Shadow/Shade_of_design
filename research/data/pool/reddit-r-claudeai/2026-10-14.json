@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-10-14T12:00:03Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "r/ClaudeAI List of Ongoing Megathreads",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1s7fepn/rclaudeai_list_of_ongoing_megathreads/",
+      "published": "2026-03-30T03:18:44+00:00",
+      "summary": "Please choose one of the following dedicated Megathreads discussing topics relevant to your issue. UPDATE: Images and videos are now available in all comments (for now) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See https://www.reddit.com/r/ClaudeAI/comments/1t33k25/rclaudeai_user_problem_report_"
+    },
+    {
+      "title": "Show us what you've created with Claude!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x09pjt/show_us_what_youve_created_with_claude/",
+      "published": "2026-10-07T22:01:07+00:00",
+      "summary": "Inspired by this popular post, this is a weekly post for everyone to show what they have been working on that helps you or that you&#39;re proud of! &#32; submitted by &#32; /u/sixbillionthsheep [link] &#32; [comments]"
+    },
+    {
+      "title": "The future is bleak",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x5kb71/the_future_is_bleak/",
+      "published": "2026-10-14T06:49:01+00:00",
+      "summary": "Yeah, I&#39;m just going to ramble here for a bit. My company job now is just pressing enter endlessly, prompting, and 0.1% of it is probably something manually done by me. Everyone is using Claude. It&#39;s soulless. There is no point.Someone can probably reverse engineer our company products in one day. Layoffs are inevitable at some point. I have no other non-tech skills that can help me pivot to another career, and even if I do, that career is not going to pay the same. I can&#39;t believe i"
+    },
+    {
+      "title": "Redesigning source control at Anthropic",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x5b5ek/redesigning_source_control_at_anthropic/",
+      "published": "2026-10-13T22:47:36+00:00",
+      "summary": "Anthropic annonces internal Scion replacing git &#32; submitted by &#32; /u/Key-Cranberry6537 [link] &#32; [comments]"
+    },
+    {
+      "title": "Deft: an open-source, self-hosted workspace for chat, tasks and knowledge + MCPs and experimental sideloadable apps",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x5mxe7/deft_an_opensource_selfhosted_workspace_for_chat/",
+      "published": "2026-10-14T09:41:04+00:00",
+      "summary": "GitHub: https://github.com/Maneek21/Deft Walkthrough: https://youtu.be/7z9EH4c9k2o Deft brings chat , tasks and knowledge into one self-hosted workspace. The bit I care most about is keeping the discussion behind the work connected to what happens next. The screenshots show: A full feature company chat. (There we can see the user invoking an agent in chat to create a task and its approval card.) A full feature task management app (with the task that agent created from screenshot 1) The interconn"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-10-12T13:12:08Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "r/ClaudeAI List of Ongoing Megathreads",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1s7fepn/rclaudeai_list_of_ongoing_megathreads/",
+      "published": "2026-03-30T03:18:44+00:00",
+      "summary": "Please choose one of the following dedicated Megathreads discussing topics relevant to your issue. UPDATE: Images and videos are now available in all comments (for now) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See https://www.reddit.com/r/ClaudeAI/comments/1t33k25/rclaudeai_user_problem_report_"
+    },
+    {
+      "title": "Show us what you've created with Claude!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x09pjt/show_us_what_youve_created_with_claude/",
+      "published": "2026-10-07T22:01:07+00:00",
+      "summary": "Inspired by this popular post, this is a weekly post for everyone to show what they have been working on that helps you or that you&#39;re proud of! &#32; submitted by &#32; /u/sixbillionthsheep [link] &#32; [comments]"
+    },
+    {
+      "title": "Opus 5.5 is INSANE at decompilation / ports",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x3nkty/opus_55_is_insane_at_decompilation_ports/",
+      "published": "2026-10-12T00:12:14+00:00",
+      "summary": "Just decompiled and natively ported StarFox, StarFox 2 and Sonic CD to Windows, Mac and Linux, using Opus 5.5 without REA or similar skills. Claude analyzed the games&#39; roms, built high level hardware runtimes, and added quality of life improvements (resolution, framerate, audio, full controller support, etc.), Even going as far as editing the game&#39;s extracted source code to implement features (SuperFX overclocking, True16:9 in Sonic CD) Projects are here, if you wanna try it out ;) https"
+    },
+    {
+      "title": "I made a free Minecraft mod where Claude builds whatever you describe",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x3olix/i_made_a_free_minecraft_mod_where_claude_builds/",
+      "published": "2026-10-12T01:03:54+00:00",
+      "summary": "I made a Minecraft mod for Claude Code and it&#39;s free You press K in game and tell it what you want like a medieval castle with a moat and Claude builds it in your world while you keep playing. Don&#39;t like it and one click undoes everything I built it myself and used Claude Code a lot along the way for the code the tests and the debugging. I decided what to build and tested it in the game Under the hood the mod launches your own Claude Code on your PC and it builds by calling 20 tools that"
+    },
+    {
+      "title": "While I was vibe-coding with Opus 5.5 this morning...",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x3y0ot/while_i_was_vibecoding_with_opus_55_this_morning/",
+      "published": "2026-10-12T10:10:16+00:00",
+      "summary": "So I&#39;ve been vibe-coding a little local library app with Opus 5.5. Nothing too fancy, just a digital whiteboard where I can store notes, prompts, YouTube URLs, articles, and other stuff on a canvas. Basically a handy tool alongside Obsidian. Along the way, Opus has been testing everything. Settings, objects on the canvas, interactions, buttons, etc. Just making sure things actually work. Meanwhile, I&#39;m sitting there this morning, sipping my coffee, scrolling through the latest Reddit pos"
+    }
+  ]
+}

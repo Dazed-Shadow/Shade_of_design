@@ -1,0 +1,37 @@
+{
+  "source_id": "reddit-r-claudeai",
+  "fetched_utc": "2026-10-17T12:00:02Z",
+  "item_count": 5,
+  "items": [
+    {
+      "title": "List of Latest Discussion Hubs on r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1vt5drr/list_of_latest_discussion_hubs_on_rclaudeai/",
+      "published": "2026-08-20T01:22:04+00:00",
+      "summary": "Please choose one of the following dedicated Discussion Hubs discussing topics relevant to your issue. UPDATE: All Discussion Hubs will now be automatically refreshed regularly (for most, weekly) NEW: You can now see full logs and summaries of all recent problem reports submitted by r/ClaudeAI readers. These logs allow you to see how intensely people are experiencing problems at any time with Usage Limits, Performance, Bugs and Accounts. See: User Problem Report Log and Surge Detector UPDATE: Al"
+    },
+    {
+      "title": "Show us what you've created with Claude!",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x64fcl/show_us_what_youve_created_with_claude/",
+      "published": "2026-10-14T22:01:01+00:00",
+      "summary": "Inspired by this popular post, this is a weekly post for everyone to show what they have been working on that helps you or that you&#39;re proud of! &#32; submitted by &#32; /u/sixbillionthsheep [link] &#32; [comments]"
+    },
+    {
+      "title": "This is 61 KB HTML file 🤯",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x7v7gj/this_is_61_kb_html_file/",
+      "published": "2026-10-16T23:24:42+00:00",
+      "summary": "I built a real-time ocean simulation with Claude Code (Opus 5.5) What it is: a single 61 KB HTML file that renders a sunset ocean in your browser with WebGPU. It has an FFT wave simulation, whitecaps, a physically based sky with clouds, and sun glitter. You fly around with WASD and the mouse. How I used Claude Code: I gave it one prompt: make the most realistic water scene it could, in WebGPU, with a floating camera. It wrote the renderer from scratch with no engine or libraries. It took screens"
+    },
+    {
+      "title": "Procedural generation with Opus is insane. This entire game is 20MB.",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x8602z/procedural_generation_with_opus_is_insane_this/",
+      "published": "2026-10-17T09:32:05+00:00",
+      "summary": "I made a post about my game about a month ago, and I just wanted to share my progress. I&#39;ve been working on Mecha Royale for about 4 months now. About 99% of the code and content was created using Opus. Sound and music were created using ElevenLabs and Sunos. The animations and models for the pilots, mechas, buildings, etc. are procedurally generated. These are results of /loops literally running non-stop for a full week. The map has a radius of about 15km and contains millions of procedural"
+    },
+    {
+      "title": "Friday mode",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1x7w5dv/friday_mode/",
+      "published": "2026-10-17T00:09:04+00:00",
+      "summary": "&#32; submitted by &#32; /u/AnnaOwner2084 [link] &#32; [comments]"
+    }
+  ]
+}

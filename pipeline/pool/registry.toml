@@ -15,6 +15,18 @@
 #     rotation (see pool_sources.py::_due_group_ids). Reddit is pulse,
 #     not headlines -- weekly with rotation, never daily-all. `--group`,
 #     `--source`, and `--all` all bypass this gating (verification aids).
+#   - fetch_body (DD-042 Phase 2b, default FALSE): when true, each item's
+#     own URL is additionally fetched and stripped to plain text, capped
+#     at `max_body_chars` (default 3000 when fetch_body is true), and
+#     stored as `body` on the item. OPT-IN, per group -- 40 sources all
+#     fetching article pages by default is a different system with
+#     different manners than 40 feed reads. Enabled only on the five
+#     groups Shade of News actually draws from (government, legal,
+#     tech-ai, tech-general, philosophy); Reddit groups stay off -- pulse,
+#     not headlines, and body-fetching 28 subreddits against a service
+#     already returning 429s would be picking a fight for no brief-side
+#     gain. A body-fetch failure never fails the item -- see
+#     pool_sources.py::fetch_body().
 #
 # Phase 1 registered five sources under one misnamed group ("tech-news"
 # held CourtListener and Federal Register, neither of which is tech
@@ -42,6 +54,8 @@ id = "government"
 cadence = "daily"
 max_items = 5
 user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+fetch_body = true
+max_body_chars = 3000
 
 [[source]]
 id = "federal-register"
@@ -63,6 +77,8 @@ id = "legal"
 cadence = "daily"
 max_items = 5
 user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+fetch_body = true
+max_body_chars = 3000
 
 [[source]]
 id = "courtlistener"
@@ -118,6 +134,8 @@ id = "tech-ai"
 cadence = "daily"
 max_items = 5
 user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+fetch_body = true
+max_body_chars = 3000
 
 [[source]]
 id = "hacker-news"
@@ -152,6 +170,8 @@ id = "tech-general"
 cadence = "daily"
 max_items = 5
 user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+fetch_body = true
+max_body_chars = 3000
 
 [[source]]
 id = "ars-technica"
@@ -184,6 +204,8 @@ id = "philosophy"
 cadence = "daily"
 max_items = 5
 user_agent = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
+fetch_body = true
+max_body_chars = 3000
 
 [[source]]
 id = "sep"
@@ -552,3 +574,39 @@ kind = "rss"
 endpoint = "https://www.reddit.com/r/Gunpla/.rss"
 auth = "none"
 enabled = true
+
+# ---------------------------------------------------------------------
+# Lookup (Class C) -- on-demand query/answer, Phase 3. Shares the
+# registry with Class A; does NOT share Class A's run flow -- no
+# cadence, no group rotation, no max_items, no daily-dated file. See
+# pool_lookup.py, not pool_sources.py.
+#
+# `group = "lookup"` is a placeholder that names no real [[group]]
+# block above. That is deliberate: pool_sources.py's run_pool() and
+# --status scope everything through `s["group"] in in_scope_groups`,
+# which is built from the declared [[group]] table -- since "lookup"
+# is never declared there, these two sources can never be picked up by
+# Class A's run flow, with zero changes to pool_sources.py itself.
+# ---------------------------------------------------------------------
+
+[[source]]
+id = "archive-org"
+class = "lookup"
+group = "lookup"
+name = "Internet Archive / Wayback Machine"
+kind = "api"
+endpoint = "https://archive.org/advancedsearch.php"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
+
+[[source]]
+id = "medlineplus"
+class = "lookup"
+group = "lookup"
+name = "MedlinePlus (NIH)"
+kind = "api"
+endpoint = "https://wsearch.nlm.nih.gov/ws/query"
+auth = "none"
+enabled = true
+verified_on = "2026-08-01"
