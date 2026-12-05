@@ -179,7 +179,8 @@ def main() -> None:
     cache_dir = Path(args.cache_dir).resolve() if args.cache_dir else ch_root / "research" / "data" / "legal" / "cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
 
-    secrets_path = _VAULT_ROOT / "secrets" / "keys.txt"
+    from cos_portal import secrets_file  # two-machine setup: secrets live in the Drive portal
+    secrets_path = secrets_file("keys.txt")
 
     print(f"[CONFIG] courts        = {','.join(courts)}", file=sys.stderr)
     print(f"[CONFIG] limit         = {args.limit}", file=sys.stderr)

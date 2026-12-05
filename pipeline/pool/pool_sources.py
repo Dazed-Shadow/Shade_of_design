@@ -67,12 +67,14 @@ REGISTRY_PATH = _THIS_DIR / "registry.toml"
 STATE_PATH = _THIS_DIR / "pool_state.json"
 LOG_PATH = _THIS_DIR / "pool.log"
 POOL_DATA_DIR = CH_ROOT / "research" / "data" / "pool"
-SECRETS_PATH = VAULT_ROOT / "secrets" / "keys.txt"
 
 # Reuse C-Legal's existing CourtListener token loader -- do NOT add a
 # second secrets parser (DD-024 Phase 1 instruction; C-Legal doctrine).
 sys.path.insert(0, str(CH_ROOT / "pipeline" / "legal"))
 from legal_fetch import load_courtlistener_token  # noqa: E402
+# Two-machine setup: secrets live in the COS Drive portal; resolved lazily so
+# auth=none sources still run when Drive is offline.
+from cos_portal import secrets_file  # noqa: E402
 
 DEFAULT_USER_AGENT = "CentralHub-Pool/1.0 (educational; the.riveraj@gmail.com)"
 DEFAULT_MAX_ITEMS = 5
@@ -161,7 +163,7 @@ def _auth_none() -> dict:
 
 
 def _auth_courtlistener_token() -> dict:
-    token = load_courtlistener_token(SECRETS_PATH)
+    token = load_courtlistener_token(secrets_file("keys.txt"))
     return {"Authorization": f"Token {token}"}
 
 
